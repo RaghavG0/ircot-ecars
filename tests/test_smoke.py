@@ -39,3 +39,26 @@ def test_end_to_end_three_systems(tmp_path, fixture_questions, mock_script):
     for key in ("question", "reasoning_steps", "queries", "pool_pids", "iterations", "final_answer", "usage",
                 "latency_s", "extra"):
         assert key in record
+
+
+def test_sweep_settings_reach_each_run(tmp_path, fixture_questions, mock_script):
+    """Runs that share components (as in run_sweep.py) must still use their own budget and threshold."""
+    config = load_config(ROOT / "configs" / "smoke.yaml", [
+        f"data.processed_dir={ROOT / 'tests' / 'fixtures' / 'processed'}",
+        f"experiment.output_dir={tmp_path / 'runs'}", f"retrieval.index_dir={tmp_path / 'idx'}"])
+    components = build_components(config, llm=ScriptedLLM(make_scripted_responder(mock_script),
+                                                          context_window=100_000))
+    calls = {}
+    for budget in (1, 2):
+        cfg = config.model_copy(update={"ircot": config.ircot.model_copy(update={"max_retrieval_calls": budget})})
+        metrics = run_system(cfg, "ircot_fixed", "smoke", components=components, examples=fixture_questions)
+        assert metrics["run"].endswith(f"ircot_fixed{budget}")
+        calls[budget] = metrics["efficiency"]["avg_retrieval_calls"]
+        assert calls[budget] <= budget
+    assert calls[1] < calls[2]
+    zero = config.ecars.coverage.model_copy(update={"threshold": 0.0})
+    cfg = config.model_copy(update={"ecars": config.ecars.model_copy(update={"coverage": zero})})
+    metrics = run_system(cfg, "ecars", "smoke", components=components, examples=fixture_questions)
+    # Threshold 0 is met after the first retrieval, so every question stops there.
+    assert metrics["efficiency"]["avg_retrieval_calls"] == 1.0
+    assert set(metrics["efficiency"]["stop_reasons"]) == {"STOP:coverage_reached"}

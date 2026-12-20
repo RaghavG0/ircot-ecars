@@ -102,8 +102,12 @@ def make_extractor(config: Config, llm: LLMClient) -> RequirementExtractor:
 
 
 def build_pipeline(system: str, components: Components, judge: SupportJudge | None = None,
-                   extractor: RequirementExtractor | None = None) -> BaselineRAGPipeline | IRCoTPipeline:
-    cfg = components.config
+                   extractor: RequirementExtractor | None = None,
+                   config: Config | None = None) -> BaselineRAGPipeline | IRCoTPipeline:
+    """Wire one system. ``config`` (default: the components' config) supplies the per-run
+    settings such as the retrieval budget or the ECARS threshold; the components (retriever,
+    LLM, prompts) can be shared across runs that differ only in those settings."""
+    cfg = config or components.config
     reader = AnswerGenerator(components.llm, components.prompts, cfg.ircot.answer_regex)
     if system == "oner":
         return BaselineRAGPipeline(components.retriever, reader, cfg.baseline_rag.k, cfg.ircot)
@@ -145,7 +149,7 @@ def run_system(config: Config, system: str, split: str = "tune", limit: int | No
     """Run one system over a split, write predictions + metrics, return the aggregate metrics."""
     components = components or build_components(config)
     examples = list(examples) if examples is not None else load_questions(config.data.dataset_dir, split, limit)
-    pipeline = build_pipeline(system, components, judge, extractor)
+    pipeline = build_pipeline(system, components, judge, extractor, config=config)
     out_dir = Path(output_root or config.experiment.output_dir) / run_name(config, system, split)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "config.yaml").write_text(yaml.safe_dump(config.model_dump(), sort_keys=False))

@@ -126,6 +126,13 @@ another API, or a GPU.
   errors once those packages were installed; fixed without `# type: ignore`.
 * The FAISS test failed when FAISS was not installed. It now skips in that
   case, and a new test checks the numpy fallback gives the same scores.
+* **Sweep bug.** `run_sweep.py` shares one set of components across runs, and
+  `build_pipeline` read the budget and ECARS threshold from the components'
+  config instead of each run's config. Every fixed-budget run failed, and every
+  ECARS threshold run would have used the same threshold. Found by a dry run of
+  the Colab notebook; fixed, with a regression test.
+* On GPUs without native bfloat16 (such as the Colab T4), Flan-T5 now runs in
+  float32; T5 overflows in float16.
 * LLM responses served from the local cache are now counted
   (`local_cache_hits`), because they keep their original latency.
 

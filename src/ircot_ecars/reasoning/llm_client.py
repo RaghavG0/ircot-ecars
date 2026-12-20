@@ -266,7 +266,10 @@ class HFLocalLLM(LLMClient):
         self.is_encoder_decoder = bool(getattr(hf_config, "is_encoder_decoder", False))
         self.tokenizer = AutoTokenizer.from_pretrained(model)
         model_cls = AutoModelForSeq2SeqLM if self.is_encoder_decoder else AutoModelForCausalLM
-        dtype = torch.bfloat16 if self.device == "cuda" else torch.float32
+        # bfloat16 only where the GPU supports it natively (Ampere or newer). T5 overflows in
+        # float16, so older GPUs such as the Colab T4 run in float32.
+        native_bf16 = self.device == "cuda" and torch.cuda.get_device_capability()[0] >= 8
+        dtype = torch.bfloat16 if native_bf16 else torch.float32
         loaded: Any = model_cls.from_pretrained(model, torch_dtype=dtype)
         self.hf_model = loaded.to(self.device).eval()
 
