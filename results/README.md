@@ -1,0 +1,35 @@
+# Results
+
+**No experiment results are committed yet.** This folder receives run outputs,
+which are git-ignored by default (every subfolder of `results/`, `results/*.csv`,
+`results/*.json`). Commit a results file only once it comes from a complete run
+of the protocol in `docs/experiments.md`.
+
+## Layout
+
+```
+results/runs/<experiment>/<dataset>/<split>/<run_name>/
+├── config.yaml          full config snapshot for the run
+├── predictions.jsonl    one PipelineState record per question (queries, CoT steps,
+│                        pool, stop decision and reason, usage per purpose, trace,
+│                        and for ECARS: requirements, judge verdicts with raw outputs,
+│                        coverage per round)
+├── metrics.json         aggregate answer, retrieval and efficiency metrics
+└── per_question.csv     one row of metrics per question
+results/summary.csv      one row per run (scripts/evaluate.py or run_sweep.py)
+```
+
+Run names: `oner`, `ircot`, `ircot_fixed{n}`, and
+`ecars_{aggregation}{threshold}_{judge}` (plus `_override` for the ablation).
+
+## Making the plots
+
+`notebooks/analysis.ipynb` reads `results/summary.csv` and the per-run folders.
+If there are no results, it says so and draws nothing.
+
+## Reporting
+
+* Quote test-split numbers only from the settings chosen on the tune split.
+* Show ECARS next to the fixed-budget IRCoT curve, with its judge and
+  decomposition calls included in the cost.
+* Mention the pooled corpus whenever you compare with the paper.
