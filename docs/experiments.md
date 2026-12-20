@@ -1,9 +1,8 @@
 # Experiments
 
 This document describes the experiments the code supports and how to run them.
-**No full experiment has been run yet.** The numbers in
-`implementation_log.md` are plumbing checks on a handful of questions, not
-results. Nothing in this repository reports an ECARS improvement.
+The protocol below has been run once, on HotpotQA with Flan-T5-large; see
+`results_report.md`. Nothing in this repository reports an ECARS improvement.
 
 ## 1. Questions the experiments answer
 

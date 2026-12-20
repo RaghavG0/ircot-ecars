@@ -1,9 +1,9 @@
 # Interview preparation
 
 Questions an interviewer is likely to ask about this project, with answers that
-match what the repository actually contains. **Do not quote performance numbers
-until the experiments in `experiments.md` have been run.** Until then, the honest
-answer to "what were your results?" is the one in section 8.
+match what the repository actually contains. Quote only the numbers in
+`results_report.md`, always with the corpus caveat. The short answer to "what
+were your results?" is in section 8.
 
 ## 1. The paper
 
@@ -239,8 +239,9 @@ Training needs labelled trajectories and makes the method dataset-specific. The
 goal here is a training-free rule whose every decision can be audited.
 
 **43. What would you do next?**
-Run the full tune sweep and the test runs; try a stronger judge and a cheaper
-judge; run 2WikiMultihopQA and MuSiQue; read MAGNET and compare; and measure how
+Re-run ECARS with a decomposer and judge that follow the JSON format (an
+instruction-tuned 7B+ model or an API model); run all three prompt sets for
+mean ± std; try a cheaper judge; run 2WikiMultihopQA and MuSiQue; read MAGNET and compare; and measure how
 often requirement extraction is wrong on a labelled sample.
 
 ## 7. Hard questions
@@ -262,8 +263,34 @@ The limitation is stated wherever results appear.
 
 ## 8. "What were your results?"
 
-Until the experiments are run, the honest answer is: the implementation is
-complete and tested, and small CPU checks show it runs end to end on real
-HotpotQA data with a real model. The full tune and test runs need a GPU or an
-API key, and I have not run them yet, so I do not claim any result. Once they
-are run, quote the numbers from `results/` with the corpus caveat.
+One run on HotpotQA with Flan-T5-large on a T4 GPU, 500 test questions, settings
+chosen on 100 tune questions (`results_report.md`):
+
+* **IRCoT reproduced in direction.** IRCoT beat one-shot retrieval by 6.2 F1
+  points (95% paired-bootstrap CI 3.3 to 9.3) and 3 points of gold-paragraph
+  recall. The gain was on bridge questions (52.4 to 59.8 F1); comparison
+  questions barely moved. The paper reports a 9.4-point F1 gain with
+  Flan-T5-XXL. My absolute numbers are not comparable with the paper's because
+  my corpus is pooled from HotpotQA's distractor paragraphs, which is much
+  easier than full Wikipedia.
+* **ECARS did not help.** The tune-selected setting gave exactly IRCoT's answers
+  on all 500 questions. Settings that stopped earlier lost F1 on tune (up to 6.6
+  points). It also cost more LLM calls than a fixed budget of two retrievals,
+  which matched IRCoT exactly with a third fewer calls.
+* **Why, and what I learned.** With Flan-T5-large, IRCoT almost always stops
+  after two retrievals, so there was little to save. And the 0.8B model never
+  produced a parseable decomposition, so ECARS ran with one requirement, the
+  whole question. The fixed-budget baseline was the most useful control: it
+  showed that a trivial rule matched the full loop here. A fair test of ECARS
+  needs a model that can decompose and judge, and a harder corpus.
+
+**47. If ECARS did not help, why is it in the project?**
+Because the question was worth testing and the test was set up so a negative
+result would be visible: selection on tune only, a fixed-budget control curve,
+paired confidence intervals, and judge outputs stored for audit. Reporting that
+it did not help, and why, is the honest outcome.
+
+**48. Why is a fixed budget of two as good as IRCoT here?**
+IRCoT's second reasoning step with this model only writes "So the answer is
+...". The separate reader answers from the same pool either way, so skipping
+that step changes no answer and saves one LLM call per question.

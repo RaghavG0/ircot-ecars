@@ -5,11 +5,10 @@ A reproduction of **Interleaving Retrieval with Chain-of-Thought Reasoning
 [official code](https://github.com/StonyBrookNLP/ircot)), with one proposed
 extension: **ECARS, Evidence-Coverage-Aware Retrieval Stopping**.
 
-> **Status.** The code, tests and documentation are complete. **No full
-> experiment has been run yet**, so this repository reports no reproduction
-> numbers and no evidence that ECARS helps. Small CPU checks (5 questions,
-> Flan-T5-base) confirm that every system runs end to end on real HotpotQA data;
-> see [`docs/implementation_log.md`](docs/implementation_log.md).
+> **Status.** Code, tests and documentation are complete, and the full HotpotQA
+> protocol has been run once with Flan-T5-large (500 test questions). IRCoT beats
+> one-shot retrieval by +6.2 F1; ECARS gave no benefit. See
+> [`docs/results_report.md`](docs/results_report.md).
 
 ## What it does
 
@@ -167,8 +166,33 @@ code-davinci-002, and a rule-based sentence splitter. Details:
 
 ## Results
 
-None yet. Run the protocol in [`docs/experiments.md`](docs/experiments.md);
-then `notebooks/analysis.ipynb` draws the comparison plots from `results/`.
+One run of the protocol in [`docs/experiments.md`](docs/experiments.md) on
+HotpotQA: Flan-T5-large on a T4 GPU, official prompt set 1, BM25 over a corpus
+pooled from the HotpotQA distractor paragraphs, 100 tune and 500 test questions.
+Full report: [`docs/results_report.md`](docs/results_report.md). Raw metrics:
+[`results/published/flan-t5-large_t4/`](results/published/flan-t5-large_t4/).
+
+Test split (500 questions):
+
+| System | EM | F1 | Gold-paragraph recall | Retrieval calls | LLM calls | Input tokens |
+|---|---|---|---|---|---|---|
+| One-shot retrieval (K=15) | 42.6 | 53.7 | 85.7 | 1.00 | 1.00 | 5,532 |
+| IRCoT | 49.2 | 59.9 | 88.7 | 1.99 | 2.99 | 16,423 |
+| IRCoT, fixed budget of 2 retrievals | 49.2 | 59.9 | 88.7 | 1.99 | 2.00 | 10,970 |
+| IRCoT + ECARS (chosen on tune) | 49.2 | 59.9 | 88.7 | 1.99 | 3.63 | 14,926 |
+
+* **IRCoT vs one-shot retrieval:** +6.2 F1 (95% paired-bootstrap CI [3.3, 9.3])
+  and +3.0 recall ([0.9, 5.1]), concentrated on bridge questions. This matches
+  the paper's direction; the paper's Flan-T5-XXL gain on HotpotQA is +9.4 F1.
+* **ECARS:** identical answers to IRCoT on all 500 questions, at more LLM calls
+  than a plain fixed budget of two retrievals. Flan-T5-large could not produce
+  the decomposition (500/500 fell back to the whole question), so the
+  per-requirement part of ECARS was not tested. No benefit is claimed.
+* Absolute numbers are **not comparable with the paper**: the pooled corpus is
+  much easier than full Wikipedia, the model is smaller, and one prompt set was
+  run. ECARS's judge compute is not counted in the token column.
+
+![Answer F1 against retrieval calls](docs/figures/f1_vs_retrieval_calls.png)
 
 ## Licence and credits
 

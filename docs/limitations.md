@@ -5,11 +5,31 @@ produced with this code.
 
 ## 1. Results
 
-* **No full experiment has been run.** The repository contains code, tests and
-  small plumbing checks (see `implementation_log.md`). It contains no
-  reproduction numbers and no evidence that ECARS helps.
-* The CPU checks used Flan-T5-base on 5 questions. They show that the code runs
-  end to end on real data and a real model. They say nothing about quality.
+* **One run, one model, one dataset.** The full protocol was run once on
+  HotpotQA with Flan-T5-large (0.8B) on a T4 GPU, using prompt set 1 only
+  (`results_report.md`). The paper reports mean ± std over three prompt sets
+  with Flan-T5-XXL and GPT-3, on four datasets. 2WikiMultihopQA and MuSiQue were
+  not run.
+* **Easier corpus.** The corpus is pooled from HotpotQA distractor paragraphs.
+  One-shot retrieval already reaches 85.7% gold-paragraph recall on it, which
+  leaves less room for IRCoT than full Wikipedia does. Do not compare absolute
+  numbers with the paper.
+* **ECARS showed no benefit.** It matched IRCoT's answers exactly and used more
+  LLM calls than a fixed budget of two retrievals. This is a negative result
+  for this setup, not a test of the full method (next point).
+* **The decomposition never worked with Flan-T5-large** (500/500 parse
+  failures; it writes `["id": 1, "question": ...]` without braces), so ECARS
+  always had a single requirement: the whole question.
+* **Little room for any stopping rule.** With Flan-T5-large, IRCoT stops after
+  two retrievals on 491/500 test questions, so the fixed-budget curve is flat
+  from budget 2 upward.
+* **Judge compute is not counted.** ECARS token and time figures exclude the
+  extractive-QA judge (RoBERTa-base).
+* **Wall-clock latency in `summary.csv` is not meaningful** for these runs:
+  they were resumed and reuse cached LLM responses. Use `avg_llm_latency_s`
+  (first-measured LLM time) from `metrics.json` instead.
+* The tune split has 100 questions, so the choice among ECARS settings rests on
+  differences of a few answers.
 
 ## 2. Fidelity of the IRCoT reproduction
 

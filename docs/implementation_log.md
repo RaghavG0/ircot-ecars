@@ -106,6 +106,20 @@ At roughly 10 LLM calls per IRCoT question (more for ECARS), the protocol in
 `experiments.md` needs thousands of requests, so it needs a paid Gemini tier,
 another API, or a GPU.
 
+## 4c. Full HotpotQA run on a GPU (2026-12-20)
+
+* Flan-T5-large on a Tesla T4 (fp32), torch 2.11.0+cu130, transformers 5.20.2,
+  run with `notebooks/colab_runner.ipynb` (Colab, then resumed on Kaggle).
+* Tune (100 questions): OneR, IRCoT, `ircot_fixed1..8`, six ECARS settings with
+  the extractive-QA judge. Chosen setting: `soft_mean`, threshold 1.0.
+* Test (500 questions): OneR, IRCoT, `ircot_fixed1..8`, chosen ECARS.
+* Checked before writing the report: every run has n = 100 or 500, the test
+  question ids match the local split, and `ircot_fixed6..8` reproduce IRCoT's
+  aggregate numbers exactly.
+* Results, figures and caveats: `results_report.md`. Compact outputs are in
+  `results/published/flan-t5-large_t4/`; the 30 MB prediction records are not
+  committed.
+
 ## 5. Fixes made along the way
 
 * The sentence splitter treated "no." as an abbreviation, so "So the answer is:
@@ -138,7 +152,8 @@ another API, or a GPU.
 
 ## 6. Open items
 
-* Run the experiments in `experiments.md` on a GPU or with an API model.
+* Re-run ECARS with a decomposer and judge that follow the JSON format
+  (instruction-tuned 7B+ or an API model).
 * Run all three demonstration sets for mean ± std.
 * Run 2WikiMultihopQA and MuSiQue.
 * Read MAGNET (arXiv 2612.16618) and update `ecars_design.md` §2.
