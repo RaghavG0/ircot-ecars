@@ -1,0 +1,27 @@
+# Core (enough to run the tests and the BM25 + mock-LLM smoke test)
+numpy>=1.24
+pydantic>=2.5
+PyYAML>=6.0
+rapidfuzz>=3.0
+pandas>=2.0
+pyarrow>=14
+tqdm>=4.66
+
+# Local models: dense retrieval (FAISS), reranker, Flan-T5, extractive-QA judge
+faiss-cpu>=1.7.4
+sentence-transformers>=2.7
+transformers>=4.40
+torch>=2.1
+sentencepiece>=0.1.99
+huggingface_hub>=0.23
+
+# API LLMs (optional)
+anthropic>=2.23
+openai>=1.30
+
+# Analysis and development
+matplotlib>=3.7
+jupyter>=1.0
+nbformat>=5.9
+pytest>=7.4
+ruff>=0.4

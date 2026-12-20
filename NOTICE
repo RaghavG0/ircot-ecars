@@ -1,0 +1,11 @@
+ircot-ecars
+Copyright 2026 Raghav Gulati
+
+This product includes prompt files from the official IRCoT repository
+(https://github.com/StonyBrookNLP/ircot, commit 3c1820f698eea5eeddb4fba3c56b64c961e063e4),
+Copyright the IRCoT authors, licensed under the Apache License, Version 2.0.
+They are vendored unchanged in src/ircot_ecars/resources/prompts/.
+
+The query-cleaning rules, deduplication rule and stopping regex in
+src/ircot_ecars/reasoning/reasoning_step.py and src/ircot_ecars/pipeline/evidence.py
+re-implement behaviour of commaqa/inference/ircot.py from the same repository.

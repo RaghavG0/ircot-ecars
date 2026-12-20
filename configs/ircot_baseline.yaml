@@ -1,0 +1,4 @@
+# Original-style IRCoT (paper stopping rule). Run with scripts/run_ircot.py.
+extends: default.yaml
+experiment:
+  name: ircot_baseline

@@ -1,0 +1,17 @@
+# Same experiment with Claude through the Anthropic API (needs ANTHROPIC_API_KEY or `ant auth login`).
+# Chat models get the official few-shot prompt inside a message plus a short instruction; see
+# docs/implementation_details.md. Claude always thinks; `effort` controls how much.
+extends: default.yaml
+experiment:
+  name: anthropic
+llm:
+  provider: anthropic
+  model: claude-opus-5-5
+  effort: low
+  fallbacks: default
+  context_window: 32000
+  # USD per million tokens for claude-opus-5-5 at the time of writing; check current prices before quoting costs.
+  pricing: {input_per_mtok: 4.0, output_per_mtok: 20.0, cache_read_per_mtok: 0.2, cache_write_per_mtok: 5.0}
+prompts:
+  model_family: codex          # GPT-3 style prompts: no Flan-T5 question prefix
+  reader: cot                  # paper: CoT reader for the large API model

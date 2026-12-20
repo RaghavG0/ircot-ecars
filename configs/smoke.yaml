@@ -1,0 +1,17 @@
+# Offline smoke test: tiny synthetic corpus, BM25 and a scripted mock LLM. No downloads, no API.
+extends: default.yaml
+experiment:
+  name: smoke
+  output_dir: results/smoke
+data:
+  processed_dir: tests/fixtures/processed
+llm:
+  provider: mock
+  model: scripted
+  cache_dir: null
+retrieval:
+  index_dir: .cache/smoke_indexes
+ircot:
+  k: 2
+baseline_rag:
+  k: 4

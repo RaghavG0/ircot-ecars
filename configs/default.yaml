@@ -1,0 +1,67 @@
+# Shared defaults for every experiment. Other configs `extends` this file.
+# Every value here is a starting point, not a tuned optimum.
+
+experiment:
+  name: default
+  seed: 13370
+  output_dir: results/runs
+
+data:
+  dataset: hotpotqa            # hotpotqa | 2wikimultihopqa | musique
+  processed_dir: data/processed
+  tune_questions: 100          # paper: 100 dev questions for tuning
+  test_questions: 500          # paper: 500 other dev questions for testing
+  extra_corpus_questions: 2000 # contexts pooled into the corpus as extra distractors
+
+chunking:
+  enabled: false               # the paper retrieves whole paragraphs
+  chunk_size: 200
+  overlap: 50
+
+retrieval:
+  method: bm25                 # bm25 | dense | hybrid  (IRCoT reproduction uses bm25)
+  index_dir: indexes
+  bm25: {k1: 1.2, b: 0.75, remove_stopwords: false}
+  dense: {model_name: sentence-transformers/all-MiniLM-L6-v2, batch_size: 64}
+  hybrid: {fusion: rrf, rrf_k: 60, bm25_weight: 0.5, candidates_per_retriever: 50}
+  reranker: {enabled: false, model_name: cross-encoder/ms-marco-MiniLM-L-6-v2, candidates: 50}
+
+llm:
+  provider: hf_local           # hf_local | anthropic | openai_compatible | mock
+  model: google/flan-t5-large  # paper used Flan-T5 base/large/XL/XXL and code-davinci-002
+  max_new_tokens: 200          # official Flan-T5 setting
+  temperature: 0.0             # greedy, as in the paper
+  context_window: 6000         # paper: Flan-T5 limited to 6K word pieces
+  cache_dir: .cache/llm
+
+prompts:
+  model_family: flan_t5        # flan_t5 | codex  (which official prompt files to use)
+  distractor_count: 2          # M in the paper, tuned over {1, 2, 3}
+  prompt_set: 1                # official demonstration set 1, 2 or 3
+  reader: direct               # paper: direct for Flan-T5, cot for GPT-3
+  max_para_words: 350
+
+ircot:
+  k: 6                         # paper grid {2, 4, 6, 8}; 6 in the released configs
+  max_reasoning_steps: 8       # paper footnote 4 (official code default is 10)
+  max_paragraphs: 15
+  skip_paragraph_words: 600
+  dedup_threshold: 90
+  filter_reasoning_sentences: true
+  remove_wh_words: true
+  max_retrieval_calls: null    # set only for the fixed-budget control
+
+baseline_rag:
+  k: 15                        # paper grid {5, 7, 9, 11, 13, 15}
+
+ecars:
+  requirement_extractor: llm   # llm | question
+  max_requirements: 4
+  judge: llm                   # llm | extractive_qa
+  judge_model: deepset/roberta-base-squad2
+  judge_top_n: 3
+  support_threshold: 0.75      # a requirement counts as supported at or above this score
+  coverage: {aggregation: fraction, threshold: 1.0}   # tunable; sweep it on the tune split
+  controller: {patience: 2, min_retrieval_calls: 1}
+  skip_repeated_queries: true
+  override_cot_exit: false     # ablation only

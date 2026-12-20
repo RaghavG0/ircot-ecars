@@ -1,0 +1,14 @@
+# A local open model served by Ollama (or any OpenAI-compatible server such as vLLM).
+#   ollama pull qwen2.5:7b-instruct && ollama serve
+extends: default.yaml
+experiment:
+  name: ollama
+llm:
+  provider: openai_compatible
+  model: qwen2.5:7b-instruct
+  base_url: http://localhost:11434/v1
+  api_key_env: null
+  context_window: 16000
+prompts:
+  model_family: codex
+  reader: direct

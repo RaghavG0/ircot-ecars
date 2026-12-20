@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ircot-ecars"
+version = "0.1.0"
+description = "Reproduction of Interleaving Retrieval with Chain-of-Thought Reasoning (IRCoT) with a proposed Evidence-Coverage-Aware Retrieval Stopping extension."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Raghav Gulati" }]
+dependencies = [
+    "numpy>=1.24",
+    "pydantic>=2.5",
+    "PyYAML>=6.0",
+    "rapidfuzz>=3.0",
+    "pandas>=2.0",
+    "pyarrow>=14",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+# Dense retrieval, reranking, local LLMs and the extractive-QA support judge.
+local = [
+    "faiss-cpu>=1.7.4",
+    "sentence-transformers>=2.7",
+    "transformers>=4.40",
+    "torch>=2.1",
+    "sentencepiece>=0.1.99",
+    "huggingface_hub>=0.23",
+]
+# API-based LLMs.
+api = [
+    "anthropic>=2.23",  # tested with 2.23; needs the `fallbacks` parameter
+    "openai>=1.30",
+]
+analysis = ["matplotlib>=3.7", "jupyter>=1.0", "nbformat>=5.9"]
+dev = ["pytest>=7.4", "ruff>=0.4", "mypy>=1.8", "types-PyYAML"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ircot_ecars = ["resources/prompts/*/*.txt", "resources/prompts/*.json", "resources/ecars_prompts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "slow: tests that download models or data (deselected by default with -m 'not slow')",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true

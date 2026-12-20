@@ -1,0 +1,7 @@
+# IRCoT + ECARS. Run with scripts/run_ecars.py; choose the threshold with scripts/run_sweep.py on the tune split.
+extends: default.yaml
+experiment:
+  name: ecars
+ecars:
+  judge: llm
+  coverage: {aggregation: fraction, threshold: 1.0}
