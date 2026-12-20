@@ -1,0 +1,186 @@
+# IRCoT + ECARS
+
+A reproduction of **Interleaving Retrieval with Chain-of-Thought Reasoning
+(IRCoT)** (Trivedi et al., ACL 2023, [paper](https://aclanthology.org/2023.acl-long.557/),
+[official code](https://github.com/StonyBrookNLP/ircot)), with one proposed
+extension: **ECARS, Evidence-Coverage-Aware Retrieval Stopping**.
+
+> **Status.** The code, tests and documentation are complete. **No full
+> experiment has been run yet**, so this repository reports no reproduction
+> numbers and no evidence that ECARS helps. Small CPU checks (5 questions,
+> Flan-T5-base) confirm that every system runs end to end on real HotpotQA data;
+> see [`docs/implementation_log.md`](docs/implementation_log.md).
+
+## What it does
+
+**IRCoT** answers multi-hop questions by alternating two steps: write the next
+sentence of a chain of thought, then use that sentence as a search query. Each
+new fact found helps decide what to search for next. A separate reader answers
+from the collected paragraphs.
+
+**ECARS** changes only *when that loop stops*. IRCoT stops when the chain of
+thought writes "answer is" or after 8 steps. ECARS breaks the question into
+requirements (the facts it needs), asks a judge whether the retrieved paragraphs
+actually support each one, and stops once they are all covered, when retrieval
+stops adding support, or when the budget runs out. The idea is close to
+HALT (2026), so ECARS is **not claimed to be novel**; see
+[`docs/ecars_design.md`](docs/ecars_design.md) §2.
+
+```mermaid
+flowchart TD
+    Q[Question] --> REQ[ECARS: identify requirements]
+    Q --> R0[BM25: question as query]
+    R0 --> POOL[(Paragraph pool, at most 15)]
+    POOL --> TRACK[ECARS: judge support per requirement]
+    TRACK --> COV[Coverage estimator]
+    COV --> CTRL{Stopping controller}
+    CTRL -- "STOP: all requirements supported, or no new evidence" --> READ
+    CTRL -- BUDGET_EXHAUSTED --> READ
+    CTRL -- CONTINUE --> REASON[IRCoT: next chain-of-thought sentence]
+    REASON --> EXIT{"says 'answer is'?"}
+    EXIT -- yes --> READ[Reader answers from the pool]
+    EXIT -- no --> QRY[Query = that sentence, wh-words removed]
+    QRY --> RET[BM25: retrieve K] --> POOL
+```
+
+Plain IRCoT is the same diagram without the ECARS boxes. Both run through one
+shared loop and differ only in the stopping-policy object, so any difference in
+results comes from the stopping rule.
+
+## Repository layout
+
+```
+configs/      YAML configs (default, IRCoT, ECARS, Anthropic API, Ollama, offline smoke test)
+data/         raw and processed data (git-ignored) + data/README.md
+docs/         paper analysis, architecture, design, experiments, limitations, interview prep, log
+notebooks/    analysis.ipynb (6 plots; draws nothing until results exist)
+results/      run outputs (git-ignored) + results/README.md
+scripts/      prepare_data, build_index, run_baseline_rag, run_ircot, run_ecars, run_sweep, evaluate, smoke_test
+src/ircot_ecars/
+  retrieval/  BM25, dense (FAISS), hybrid, reranker
+  reasoning/  LLM clients, prompts, reasoning-step / query / answer generation
+  pipeline/   state, evidence pool, stopping policies, IRCoT and one-shot RAG
+  ecars/      requirements, support judges, evidence tracker, coverage, controller
+  evaluation/ answer, retrieval and efficiency metrics
+  datasets/   loaders, preprocessing, splits
+  resources/  vendored IRCoT prompts (Apache-2.0) and ECARS prompts
+tests/        unit, integration and offline smoke tests
+```
+
+## Installation (macOS and Linux)
+
+Python 3.10 or newer.
+
+```bash
+git clone https://github.com/RaghavG0/ircot-ecars.git
+cd ircot-ecars
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+
+pip install -e ".[dev]"            # core: BM25, mock LLM, tests (no torch)
+pip install -e ".[local]"          # + Flan-T5, dense retrieval, reranker, extractive-QA judge
+pip install -e ".[api]"            # + Anthropic and OpenAI-compatible clients
+pip install -e ".[analysis]"       # + notebook and plots
+```
+
+`pip install -r requirements.txt` installs everything at once.
+
+The local model runs on CUDA if available, then Apple-Silicon MPS, then CPU.
+Force a device with `--set llm.device=cpu|cuda|mps`.
+
+## Quick start
+
+1. **Offline check (about a minute, no downloads, no GPU, no key):**
+
+   ```bash
+   pytest -q -m "not slow"     # the one slow test downloads a 500 MB model
+   python scripts/smoke_test.py
+   ```
+
+   The smoke test runs all systems on a 4-question synthetic fixture with a
+   scripted mock LLM. Its numbers only show that the plumbing works.
+
+2. **Real data:**
+
+   ```bash
+   python scripts/prepare_data.py     # HotpotQA dev → 100 tune / 500 test questions + pooled corpus
+   python scripts/build_index.py      # BM25 index, a few seconds
+   ```
+
+3. **Run the systems on a few tune questions:**
+
+   ```bash
+   python scripts/run_baseline_rag.py --config configs/default.yaml       --split tune --limit 10
+   python scripts/run_ircot.py        --config configs/ircot_baseline.yaml --split tune --limit 10
+   python scripts/run_ecars.py        --config configs/ecars.yaml          --split tune --limit 10
+   ```
+
+   Each run writes `predictions.jsonl`, `metrics.json` and `per_question.csv`
+   under `results/runs/`.
+
+4. **Full protocol** (tune sweep, then one test run per chosen setting): see
+   [`docs/experiments.md`](docs/experiments.md).
+
+## Choosing a model
+
+| Option | Config | Hardware | Notes |
+|---|---|---|---|
+| Flan-T5 (local) | `configs/default.yaml` (Flan-T5-large) | GPU recommended; `--set llm.model=google/flan-t5-xl` needs about 12 GB of GPU memory | The paper's open model family. On CPU, Flan-T5-base took about 2 minutes per IRCoT question on 4 cores. Too small to serve as the ECARS judge. |
+| Claude (API) | `configs/anthropic.yaml` | none | `export ANTHROPIC_API_KEY=...` or `ant auth login`. Uses prompt caching for the few-shot prefix and server-side refusal fallbacks. |
+| Ollama or vLLM (local server) | `configs/ollama.yaml` | GPU or a fast CPU | Any OpenAI-compatible endpoint; change `--set llm.base_url=...` if the server is not at `http://localhost:11434/v1`. |
+
+Keys are read from environment variables only. Copy `.env.example` to `.env`
+for your own use; `.env` is git-ignored. Never commit keys.
+
+Any config value can be overridden: `--set ircot.k=4 --set prompts.prompt_set=2`.
+
+## Fidelity to the paper
+
+The loop, query rules (last non-reasoning sentence, wh-words removed), pool
+rules (fuzzy de-duplication, 600-word skip, cap of 15), vendored prompts, the
+three demonstration sets, prompt fitting, reader and metric follow the official
+code. The main deviations are an in-process BM25 instead of Elasticsearch, a
+**pooled corpus that makes retrieval much easier than the paper's full
+Wikipedia** (so absolute numbers are not comparable), modern models in place of
+code-davinci-002, and a rule-based sentence splitter. Details:
+[`docs/paper_analysis.md`](docs/paper_analysis.md) §9 and
+[`docs/architecture_comparison.md`](docs/architecture_comparison.md).
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [`paper_analysis.md`](docs/paper_analysis.md) | The paper, checked against the PDF and the official code |
+| [`architecture_comparison.md`](docs/architecture_comparison.md) | Paper vs. official code vs. this reproduction vs. ECARS |
+| [`architecture.md`](docs/architecture.md) | How this code is organised |
+| [`implementation_details.md`](docs/implementation_details.md) | Retrieval, LLM layer, prompts, the loop, outputs |
+| [`ecars_design.md`](docs/ecars_design.md) | ECARS: motivation, related work, design, pseudocode, hyperparameters |
+| [`experiments.md`](docs/experiments.md) | Systems, splits, metrics, commands, reporting rules |
+| [`limitations.md`](docs/limitations.md) | Everything that limits the conclusions |
+| [`implementation_log.md`](docs/implementation_log.md) | What was built and checked, with the CPU check outputs |
+| [`interview_preparation.md`](docs/interview_preparation.md) | 46 questions and answers about the project |
+
+## Results
+
+None yet. Run the protocol in [`docs/experiments.md`](docs/experiments.md);
+then `notebooks/analysis.ipynb` draws the comparison plots from `results/`.
+
+## Licence and credits
+
+Apache-2.0. The prompts in `src/ircot_ecars/resources/prompts/` are copied from
+[StonyBrookNLP/ircot](https://github.com/StonyBrookNLP/ircot) (Apache-2.0); see
+`NOTICE`. Datasets keep their own licences (see `data/README.md`).
+
+If you use IRCoT, cite the original paper:
+
+```bibtex
+@inproceedings{trivedi-etal-2023-interleaving,
+  title     = {Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions},
+  author    = {Trivedi, Harsh and Balasubramanian, Niranjan and Khot, Tushar and Sabharwal, Ashish},
+  booktitle = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  year      = {2023},
+  pages     = {10014--10037},
+  url       = {https://aclanthology.org/2023.acl-long.557}
+}
+```
