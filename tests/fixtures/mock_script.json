@@ -1,0 +1,75 @@
+{
+  "When was the founder of Glimmerwick Press born?": {
+    "cot": [
+      "Glimmerwick Press was founded by Orla Venn.",
+      "Orla Venn was born on 14 March 1871.",
+      "So the answer is: 14 March 1871."
+    ],
+    "subquestions": [
+      [
+        "Who founded Glimmerwick Press?",
+        "Orla Venn"
+      ],
+      [
+        "When was #1 born?",
+        "14 March 1871"
+      ]
+    ],
+    "answer": "14 March 1871"
+  },
+  "Are the Tarrow River and the Sellin River in the same country?": {
+    "cot": [
+      "The Tarrow River is in Norvale.",
+      "The Sellin River is in Ostria.",
+      "Thus, they are not in the same country.",
+      "So the answer is: no."
+    ],
+    "subquestions": [
+      [
+        "In which country is the Tarrow River?",
+        "Norvale"
+      ],
+      [
+        "In which country is the Sellin River?",
+        "Ostria"
+      ]
+    ],
+    "answer": "no"
+  },
+  "Which instrument did the composer of the opera Lantern Tide play?": {
+    "cot": [
+      "Lantern Tide was composed by Mirela Haskin.",
+      "Mirela Haskin played the cello.",
+      "So the answer is: cello."
+    ],
+    "subquestions": [
+      [
+        "Who composed the opera Lantern Tide?",
+        "Mirela Haskin"
+      ],
+      [
+        "Which instrument did #1 play?",
+        "cello"
+      ]
+    ],
+    "answer": "cello"
+  },
+  "What city hosts the university that employs Tomas Krell?": {
+    "cot": [
+      "Tomas Krell is a professor at the University of Esk.",
+      "The University of Esk is located in Vardholm.",
+      "So the answer is: Vardholm."
+    ],
+    "subquestions": [
+      [
+        "Which university employs Tomas Krell?",
+        "University of Esk"
+      ],
+      [
+        "In which city is #1 located?",
+        "Vardholm"
+      ]
+    ],
+    "answer": "Vardholm"
+  }
+}
