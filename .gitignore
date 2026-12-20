@@ -32,3 +32,4 @@ results/figures/
 *.npy
 *.pkl
 *.parquet
+results_*.zip

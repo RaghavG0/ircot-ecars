@@ -22,6 +22,12 @@ results/summary.csv      one row per run (scripts/evaluate.py or run_sweep.py)
 Run names: `oner`, `ircot`, `ircot_fixed{n}`, and
 `ecars_{aggregation}{threshold}_{judge}` (plus `_override` for the ablation).
 
+## Sharing results
+
+`python scripts/package_results.py --config <config> --out-dir <dir>` writes
+`results_compact.zip` (metrics, per-question CSVs, configs, summaries, the chosen
+setting) and `results_full.zip` (plus every prediction record).
+
 ## Making the plots
 
 `notebooks/analysis.ipynb` reads `results/summary.csv` and the per-run folders.

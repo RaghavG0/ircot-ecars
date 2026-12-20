@@ -120,7 +120,10 @@ Force a device with `--set llm.device=cpu|cuda|mps`.
    under `results/runs/`.
 
 4. **Full protocol** (tune sweep, then one test run per chosen setting): see
-   [`docs/experiments.md`](docs/experiments.md).
+   [`docs/experiments.md`](docs/experiments.md). The easiest way to run it is
+   [`notebooks/colab_runner.ipynb`](notebooks/colab_runner.ipynb) on a free Colab
+   GPU: it saves to Google Drive (resumable), picks the ECARS setting on the tune
+   split, runs the test split once, and zips the results.
 
 ## Choosing a model
 

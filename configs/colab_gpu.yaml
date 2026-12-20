@@ -1,0 +1,15 @@
+# Full protocol on a single GPU (Google Colab), no API key needed. Used by notebooks/colab_runner.ipynb.
+# Reasoning and reading: Flan-T5 (the paper's open model family).
+# ECARS support judge: the SQuAD 2.0 extractive-QA model, because Flan-T5 cannot follow the
+# LLM judge's JSON format. Requirement extraction still uses Flan-T5 and falls back to the
+# whole question when its output cannot be parsed; the fallback rate is reported.
+extends: ecars.yaml
+experiment:
+  name: colab
+llm:
+  provider: hf_local
+  model: google/flan-t5-large   # the notebook switches to flan-t5-xl on GPUs with >= 30 GB
+  context_window: 6000
+ecars:
+  requirement_extractor: llm
+  judge: extractive_qa

@@ -96,6 +96,12 @@ python scripts/run_ecars.py --config configs/ecars.yaml --split test \
     --set ecars.coverage.threshold=<chosen> --set ecars.coverage.aggregation=<chosen>
 ```
 
+**On Colab:** `notebooks/colab_runner.ipynb` runs all of the above with
+`configs/colab_gpu.yaml` (Flan-T5 for reasoning and reading, the extractive-QA
+model as the ECARS judge), chooses the ECARS setting on tune with
+`scripts/choose_settings.py` (highest tune F1; ties go to fewer retrieval calls),
+runs test once, and packages the outputs with `scripts/package_results.py`.
+
 Switch the model with a config (`configs/anthropic.yaml`, `configs/gemini.yaml`, `configs/ollama.yaml`)
 or `--set llm.model=...`. Use `--limit N` for a quick partial run.
 
