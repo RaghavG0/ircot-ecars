@@ -1,0 +1,46 @@
+{
+  "aggregation": "soft_mean",
+  "threshold": 1.0,
+  "tune_run": "colab/hotpotqa/tune/ecars_soft_mean1_extractive_qa",
+  "tune_f1": 0.6576118326118326,
+  "tune_avg_retrieval_calls": 1.98,
+  "rule": "max tune F1; ties: fewer retrieval calls, then higher threshold",
+  "candidates": [
+    {
+      "run": "colab/hotpotqa/tune/ecars_fraction0.5_extractive_qa",
+      "f1": 0.6494300144300145,
+      "set_recall": 0.895,
+      "avg_retrieval_calls": 1.81
+    },
+    {
+      "run": "colab/hotpotqa/tune/ecars_fraction0.75_extractive_qa",
+      "f1": 0.6494300144300145,
+      "set_recall": 0.895,
+      "avg_retrieval_calls": 1.81
+    },
+    {
+      "run": "colab/hotpotqa/tune/ecars_fraction1_extractive_qa",
+      "f1": 0.6494300144300145,
+      "set_recall": 0.895,
+      "avg_retrieval_calls": 1.81
+    },
+    {
+      "run": "colab/hotpotqa/tune/ecars_soft_mean0.5_extractive_qa",
+      "f1": 0.5914300144300144,
+      "set_recall": 0.86,
+      "avg_retrieval_calls": 1.69
+    },
+    {
+      "run": "colab/hotpotqa/tune/ecars_soft_mean0.75_extractive_qa",
+      "f1": 0.6494300144300145,
+      "set_recall": 0.895,
+      "avg_retrieval_calls": 1.81
+    },
+    {
+      "run": "colab/hotpotqa/tune/ecars_soft_mean1_extractive_qa",
+      "f1": 0.6576118326118326,
+      "set_recall": 0.925,
+      "avg_retrieval_calls": 1.98
+    }
+  ]
+}

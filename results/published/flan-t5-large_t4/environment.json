@@ -1,0 +1,7 @@
+{
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4",
+  "transformers": "5.20.2"
+}

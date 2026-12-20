@@ -1,0 +1,59 @@
+{
+  "n": 100,
+  "system": "ecars",
+  "answer": {
+    "em": 0.46,
+    "f1": 0.5914300144300144
+  },
+  "retrieval": {
+    "set_recall": 0.86,
+    "mrr": 0.9039285714285714,
+    "recall@2": 0.625,
+    "precision@2": 0.625,
+    "ndcg@2": 0.6759162367444562,
+    "recall@5": 0.755,
+    "precision@5": 0.302,
+    "ndcg@5": 0.747480975504179,
+    "recall@10": 0.855,
+    "precision@10": 0.171,
+    "ndcg@10": 0.7891411407598645,
+    "recall@15": 0.86,
+    "precision@15": 0.11466666666666667,
+    "ndcg@15": 0.7908514716005417,
+    "answer_in_pool": 0.73
+  },
+  "efficiency": {
+    "avg_retrieval_calls": 1.69,
+    "avg_iterations": 0.69,
+    "avg_reasoning_steps": 0.99,
+    "avg_retrieved_docs": 10.14,
+    "avg_pool_size": 8.53,
+    "total_retrieved_docs": 1014,
+    "avg_llm_calls": 2.99,
+    "avg_input_tokens": 11413.1,
+    "avg_output_tokens": 99.72,
+    "total_input_tokens": 1141310,
+    "total_output_tokens": 9972,
+    "avg_latency_s": 0.2755045,
+    "median_latency_s": 0.29817249999999995,
+    "avg_llm_latency_s": 15.91349628,
+    "error_rate": 1.0,
+    "avg_llm_calls_by_purpose": {
+      "decompose": 1.0,
+      "reason": 0.99,
+      "read": 1.0
+    },
+    "stop_reasons": {
+      "STOP:cot_answered": 30,
+      "STOP:no_progress": 34,
+      "STOP:coverage_reached": 36
+    },
+    "avg_cost_usd": null
+  },
+  "run": "colab/hotpotqa/tune/ecars_soft_mean0.5_extractive_qa",
+  "split": "tune",
+  "llm": {
+    "provider": "hf_local",
+    "model": "google/flan-t5-large"
+  }
+}

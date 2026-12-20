@@ -1,0 +1,88 @@
+experiment:
+  name: colab
+  seed: 13370
+  output_dir: /kaggle/working/ircot-ecars-runs/runs
+data:
+  dataset: hotpotqa
+  processed_dir: data/processed
+  tune_questions: 100
+  test_questions: 500
+  extra_corpus_questions: 2000
+chunking:
+  enabled: false
+  chunk_size: 200
+  overlap: 50
+retrieval:
+  method: bm25
+  index_dir: indexes
+  bm25:
+    k1: 1.2
+    b: 0.75
+    remove_stopwords: false
+  dense:
+    model_name: sentence-transformers/all-MiniLM-L6-v2
+    batch_size: 64
+    device: null
+  hybrid:
+    fusion: rrf
+    rrf_k: 60
+    bm25_weight: 0.5
+    candidates_per_retriever: 50
+  reranker:
+    enabled: false
+    model_name: cross-encoder/ms-marco-MiniLM-L-6-v2
+    candidates: 50
+    batch_size: 32
+llm:
+  provider: hf_local
+  model: google/flan-t5-large
+  max_new_tokens: 200
+  temperature: 0.0
+  timeout_s: 120.0
+  max_retries: 2
+  effort: low
+  fallbacks: default
+  thinking_level: null
+  base_url: null
+  api_key_env: null
+  device: null
+  context_window: 6000
+  cache_dir: /kaggle/working/ircot-ecars-runs/cache
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+    cache_read_per_mtok: null
+    cache_write_per_mtok: null
+prompts:
+  model_family: flan_t5
+  distractor_count: 2
+  prompt_set: 1
+  reader: direct
+  max_para_words: 350
+ircot:
+  k: 6
+  max_reasoning_steps: 8
+  max_paragraphs: 15
+  skip_paragraph_words: 600
+  dedup_threshold: 90.0
+  filter_reasoning_sentences: true
+  remove_wh_words: true
+  answer_regex: .* answer is:? (.*)\.?
+  max_retrieval_calls: null
+baseline_rag:
+  k: 15
+ecars:
+  requirement_extractor: llm
+  max_requirements: 4
+  judge: extractive_qa
+  judge_model: deepset/roberta-base-squad2
+  judge_top_n: 3
+  support_threshold: 0.75
+  coverage:
+    aggregation: soft_mean
+    threshold: 0.5
+  controller:
+    patience: 2
+    min_retrieval_calls: 1
+  skip_repeated_queries: true
+  override_cot_exit: false

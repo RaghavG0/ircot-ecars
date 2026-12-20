@@ -1,0 +1,101 @@
+qid,system,em,f1,set_recall,recall@2,recall@5,recall@15,mrr,answer_in_pool,retrieval_calls,iterations,llm_calls,input_tokens,output_tokens,latency_s,stop_decision,stop_reason,final_answer,gold
+5a89fc305542993b751ca9dc,ircot_fixed6,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16553,140,0.138932,STOP,cot_answered,Pigman's Bar-B-Que,Pigman's Bar-B-Que
+5a74f5155542993748c89750,ircot_fixed6,0.0,0.5,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16690,62,0.142264,STOP,cot_answered,Kemess Mine,The Colomac Mine
+5a8e8f6f5542995085b37451,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16603,57,0.134005,STOP,cot_answered,Jingjiang,Jingjiang
+5aba6f3e55429955dce3ee21,ircot_fixed6,0.0,0.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16043,74,0.135453,STOP,cot_answered,Mediacorp Channel 5,Dragon TV
+5ac2ed41554299218029db96,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16233,73,0.125318,STOP,cot_answered,Monstera,Monstera
+5ab3c05d55429969a97a81aa,ircot_fixed6,0.0,0.6666666666666666,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,15806,36,0.132323,STOP,cot_answered,five,five times
+5a8bae135542996e8ac889b6,ircot_fixed6,0.0,0.8,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16199,57,0.133542,STOP,cot_answered,Roy Scheider,Roy Richard Scheider
+5ae74818554299572ea547ad,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16174,74,0.13771,STOP,cot_answered,Boston and Maine Railroad's Southern Division,Boston and Maine Railroad's Southern Division
+5a847e0a5542990548d0b2c3,ircot_fixed6,0.0,0.8,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16455,58,0.154807,STOP,cot_answered,Deb Lacusta,"Deborah ""Deb"" Lacusta"
+5adfcb5455429906c02daa48,ircot_fixed6,1.0,1.0,1.0,0.5,1.0,1.0,0.5,1.0,2,1,3,16393,70,0.131858,STOP,cot_answered,Father Dougal McGuire,Father Dougal McGuire
+5a81967a55429926c1cdad44,ircot_fixed6,0.0,0.0,0.5,0.0,0.5,0.5,0.25,0.0,2,1,3,16312,94,0.124731,STOP,cot_answered,Wuthering Heights,Thrushcross Grange
+5ac1d4ad5542994d76dccef7,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16512,49,0.140491,STOP,cot_answered,Figaro,Figaro
+5ae4075b55429970de88d87a,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16253,55,0.132773,STOP,cot_answered,Nikita Khrushchev,Nikita Khrushchev
+5a7625c7554299109176e668,ircot_fixed6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2,1,3,16480,79,0.130222,STOP,cot_answered,The Drop-In,Comedy Film Nerds
+5a8b051255429971feec460e,ircot_fixed6,0.0,0.6666666666666666,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16853,56,0.139765,STOP,cot_answered,Pat McCarran,U.S. Senator Pat McCarran
+5abbdaac5542992ccd8e7fc0,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,2,1,3,16721,52,0.141744,STOP,cot_answered,yes,yes
+5ac4e593554299076e296e37,ircot_fixed6,0.0,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16083,52,0.157054,STOP,cot_answered,guitar,rhythm guitar
+5abae88c554299660624167e,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,17061,94,0.125271,STOP,cot_answered,Pantherinae,Pantherinae
+5adf5fa65542993a75d264db,ircot_fixed6,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,2,1,3,16882,50,0.133089,STOP,cot_answered,1994,1963
+5a771ead55429966f1a36c7c,ircot_fixed6,1.0,1.0,1.0,0.0,0.5,1.0,0.3333333333333333,1.0,2,1,3,16056,74,0.130148,STOP,cot_answered,Ken Howard,Ken Howard
+5a778ce55542995d831811c0,ircot_fixed6,0.0,0.0,1.0,0.5,0.5,1.0,0.5,1.0,2,1,3,16426,71,0.132347,STOP,cot_answered,"Kalamazoo, Michigan","Bell's Brewery, Inc."
+5ae47fe255429913cc204482,ircot_fixed6,0.0,0.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16431,74,0.12203,STOP,cot_answered,Calais,sedan and station wagon
+5a7322a25542991f9a20c634,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,15991,125,0.141947,STOP,cot_answered,Metropolitan Life Insurance Company Tower,The Metropolitan Life Insurance Company Tower
+5ae1bf46554299234fd042e6,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,2,1,3,16287,70,0.141614,STOP,cot_answered,yes,yes
+5a78f3d255429970f5fffdf1,ircot_fixed6,0.0,0.0,1.0,0.5,1.0,1.0,0.5,1.0,2,1,3,16473,44,0.132201,STOP,cot_answered,Federal Assembly,Bern
+5add4f3a5542997545bbbd2c,ircot_fixed6,0.0,0.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16136,53,0.090566,STOP,cot_answered,Lord's Resistance Movement,United Holy Salvation Army and Uganda Christian Army/Movement
+5add67915542992200553af8,ircot_fixed6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2,1,3,16359,41,0.085903,STOP,cot_answered,Viktor,The Crowned Prince of the Philadelphia Mob
+5a90b7f355429916514e752d,ircot_fixed6,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16156,42,0.08651,STOP,cot_answered,Paris,Paris
+5ae2fffe55429928c423959c,ircot_fixed6,0.0,0.6666666666666666,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16809,46,0.083881,STOP,cot_answered,Republican,Republican Party.
+5a71646e5542994082a3e80e,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16497,74,0.088213,STOP,cot_answered,Tetrahydrogestrinone,Tetrahydrogestrinone
+5a886c0c55429938390d3f51,ircot_fixed6,0.0,0.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,17055,66,0.08424,STOP,cot_answered,Twitch Interactive,Amazon.com
+5adff1a255429925eb1afb5e,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16826,51,0.083896,STOP,cot_answered,integrated circuit,integrated circuit
+5a84b2995542994c784dda11,ircot_fixed6,0.0,0.16666666666666669,0.5,0.5,0.5,0.5,1.0,1.0,2,1,3,16567,61,0.083696,STOP,cot_answered,Black Mass,"She has appeared in films such as "" Black Mass"", ""The Other Boleyn Girl"", ""Wild Child"", ""Atonement"", ""Maleficent"", ""The Three Musketeers"" and ""The Dark Knight Rises""."
+5a7c75045542990527d554b2,ircot_fixed6,0.0,0.5,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16305,58,0.082017,STOP,cot_answered,Nick Grinde,Nick Grindé
+5ade45c75542992fa25da720,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,15983,42,0.088241,STOP,cot_answered,Stanford University,Stanford University
+5a89f58f5542992e4fca84af,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,0.5,1.0,2,1,3,16081,123,0.100917,STOP,cot_answered,Borwick railway station,Borwick railway station
+5a75e3845542994ccc91864e,ircot_fixed6,0.0,0.888888888888889,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16046,84,0.092853,STOP,cot_answered,Madam C. J. Walker Medal,Madam C. J. Walker
+5a7f5f655542994857a7670b,ircot_fixed6,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16444,63,0.089484,STOP,cot_answered,President of Pakistan,President of Pakistan
+5abbd7985542992ccd8e7fb8,ircot_fixed6,0.0,0.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16147,112,0.08792,STOP,cot_answered,short-term vacation rentals,artists' lofts
+5a8a4a4055429930ff3c0d77,ircot_fixed6,0.0,0.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16238,58,0.08315,STOP,cot_answered,Jon M. Chu,Anne Fletcher
+5ab2beba554299166977408f,ircot_fixed6,0.0,0.5,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16465,48,0.085496,STOP,cot_answered,Edward III,George III
+5a72abb95542992359bc3162,ircot_fixed6,1.0,1.0,0.5,0.5,0.5,0.5,1.0,1.0,2,1,3,16283,53,0.082577,STOP,cot_answered,Smith!,Smith!
+5a83431d5542993344745ff5,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16163,63,0.091399,STOP,cot_answered,"San Jose, California","San Jose, California"
+5a8765ad5542996e4f3087cf,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16282,63,0.088599,STOP,cot_answered,Robert Florey,Robert Florey
+5a7ca74c55429907fabeefe9,ircot_fixed6,0.0,0.8,1.0,1.0,1.0,1.0,1.0,1.0,3,2,4,21897,101,0.111776,STOP,cot_answered,Edward Keonjian,Dr. Edward Keonjian
+5a89fb525542993b751ca9d6,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16392,69,0.078482,STOP,cot_answered,Anna Clyne,Anna Clyne
+5ade86b255429939a52fe8e0,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16164,59,0.10083,STOP,cot_answered,"Boston, Massachusetts","Boston, Massachusetts"
+5ae005b555429942ec259bec,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16732,69,0.086225,STOP,cot_answered,1866,1866
+5ae0038655429925eb1afbe0,ircot_fixed6,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16832,60,0.087068,STOP,cot_answered,Makedonsko Sonce,Tea Moderna
+5ac2920555429921a00aafc9,ircot_fixed6,0.0,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16242,52,0.082114,STOP,cot_answered,Istanbul,"Istanbul, Turkey"
+5ae455d45542996836b02c7b,ircot_fixed6,0.0,0.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16167,46,0.080325,STOP,cot_answered,Gary Russell,Hans Rosenfeldt
+5a7e32905542991319bc943b,ircot_fixed6,1.0,1.0,1.0,0.0,0.0,1.0,0.14285714285714285,1.0,2,1,3,16623,86,0.089634,STOP,cot_answered,curling,Curling
+5a7f296f55429934daa2fd10,ircot_fixed6,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16842,34,0.084997,STOP,cot_answered,1974,1974
+5a7929c8554299029c4b5f11,ircot_fixed6,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,17152,72,0.090829,STOP,cot_answered,Black Mouth Cur,Old German Shepherd Dog
+5ab8869155429916710eb081,ircot_fixed6,0.0,0.8,1.0,0.5,1.0,1.0,0.5,1.0,2,1,3,16506,126,0.082153,STOP,cot_answered,EA-18G Growler,Boeing EA-18G Growler
+5ab811e95542995dae37ea22,ircot_fixed6,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16490,67,0.093068,STOP,cot_answered,Wiz Khalifa,Wiz Khalifa
+5a7528e955429929fddd850e,ircot_fixed6,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,17037,44,0.084308,STOP,cot_answered,Reunions magazine,Money
+5a80de9b55429938b6142226,ircot_fixed6,0.0,0.8,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16788,57,0.103097,STOP,cot_answered,310 mi,310 mi long
+5a78c69e55429974737f787c,ircot_fixed6,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,15968,53,0.084618,STOP,cot_answered,Dave Brockie,Dave Brockie
+5a84b5975542991dd0999da3,ircot_fixed6,0.0,0.3333333333333333,1.0,0.0,0.0,1.0,0.16666666666666666,1.0,2,1,3,16031,122,0.080936,STOP,cot_answered,Bishop of Ely,Province of Canterbury
+5a79311755429970f5fffe67,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16775,35,0.086209,STOP,cot_answered,1962,1962
+5ab2b2a7554299295394681d,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,2,1,3,16256,63,0.081882,STOP,cot_answered,yes,yes
+5a8e07b25542995085b3738d,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16567,57,0.084246,STOP,cot_answered,Skyscraper,Skyscraper
+5abbdf8055429931dba145bb,ircot_fixed6,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,2,1,3,16854,58,0.097565,STOP,cot_answered,Walmart,Prada
+5add4dd35542992ae4cec507,ircot_fixed6,0.0,0.1818181818181818,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16313,137,0.095494,STOP,cot_answered,"His recordings are typified by a combination of electronic sound sources, live instrumental playing and digital signal processing",drum and bass electronic musician
+5ab797af5542995dae37e96c,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,17063,45,0.085876,STOP,cot_answered,2005,2005
+5a8b429f5542995d1e6f132c,ircot_fixed6,0.0,0.6666666666666666,1.0,0.5,1.0,1.0,1.0,1.0,1,0,2,10545,11,0.056113,STOP,cot_answered,2015,Since 2015
+5ae6c0f35542991bbc97616f,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16304,66,0.088008,STOP,cot_answered,first baseman and third baseman,first baseman and third baseman
+5a7296815542991f9a20c515,ircot_fixed6,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16360,51,0.083656,STOP,cot_answered,Samantha Cristoforetti,Samantha Cristoforetti
+5ac458f8554299204fd21f2a,ircot_fixed6,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16292,63,0.105059,STOP,cot_answered,niece,niece
+5ae048a255429924de1b708e,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,15876,87,0.085085,STOP,cot_answered,Catwoman,Catwoman
+5a85c3a15542992a431d1b97,ircot_fixed6,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,2,1,3,15946,68,0.09379,STOP,cot_answered,Ubisoft,Massive Entertainment
+5a773ec45542994aec3b7245,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16490,58,0.078842,STOP,cot_answered,Simone Bolelli,Simone Bolelli
+5a7570a65542996c70cfaefd,ircot_fixed6,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,2,10563,13,0.058931,STOP,cot_answered,New York,Illinois
+5a875fee5542996e4f3087ab,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16473,82,0.084797,STOP,cot_answered,Lysiloma,Lysiloma
+5a7f9cb55542995d8a8ddec1,ircot_fixed6,1.0,1.0,0.5,0.5,0.5,0.5,0.5,1.0,1,0,2,11275,12,0.053357,STOP,cot_answered,2002,2002
+5a7c290c5542990527d55468,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16822,51,0.086639,STOP,cot_answered,Oklahoma,Oklahoma
+5add38355542990dbb2f7dd0,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16393,45,0.079523,STOP,cot_answered,American,American
+5ac5484d5542994611c8b48d,ircot_fixed6,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,2,1,3,16902,70,0.091782,STOP,cot_answered,"63,182,000","143,007"
+5a7a650355429941d65f2615,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16498,79,0.085048,STOP,cot_answered,Lecrae Devaughn Moore,Lecrae Devaughn Moore
+5ade00855542997dc7907118,ircot_fixed6,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16399,53,0.08659,STOP,cot_answered,New York Shakespeare Festival,New York Shakespeare Festival
+5ae3249555429928c423962f,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16872,96,0.097113,STOP,cot_answered,between World War I and World War II,between World War I and World War II
+5a817f6655429938b6142349,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16170,70,0.084381,STOP,cot_answered,Tori Amos,Tori Amos
+5ac2716f5542992f1f2b38cb,ircot_fixed6,0.0,0.6666666666666666,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16905,48,0.090279,STOP,cot_answered,rural areas,rural
+5ab7fa4f5542993667794080,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16706,46,0.084804,STOP,cot_answered,Presbyterian University College,Presbyterian University College
+5ab6a261554299710c8d1f07,ircot_fixed6,0.0,0.0,0.5,0.5,0.5,0.5,1.0,1.0,2,1,3,17034,51,0.080071,STOP,cot_answered,Bakshi Billa,Lehmber Hussainpuri
+5ab3306a55429969a97a80fd,ircot_fixed6,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16502,52,0.085426,STOP,cot_answered,Walt Disney Productions,Walt Disney Productions
+5a726ba35542997f827839c0,ircot_fixed6,0.0,0.0,0.5,0.5,0.5,0.5,0.5,0.0,2,1,3,17112,31,0.083896,STOP,cot_answered,Jackie Stewart,Mark Neary Donohue Jr.
+5a7c465a5542990527d5547f,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16924,69,0.081225,STOP,cot_answered,David Starkey,David Starkey
+5a7263e05542997f82783998,ircot_fixed6,0.0,0.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16139,107,0.085138,STOP,cot_answered,Buncle,Bonkyll Castle
+5ab900045542991b5579f0c0,ircot_fixed6,0.0,0.5,1.0,0.5,0.5,1.0,0.5,1.0,2,1,3,16495,78,0.088224,STOP,cot_answered,Midtown Manhattan,"Midtown Manhattan in New York City,"
+5a865e8a55429960ec39b67a,ircot_fixed6,0.0,0.0,1.0,0.5,1.0,1.0,0.5,0.0,2,1,3,16441,40,0.082697,STOP,cot_answered,no,yes
+5ab934465542996be202043e,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,2,1,3,16561,44,0.083905,STOP,cot_answered,yes,yes
+5ab5ceb65542997d4ad1f1e2,ircot_fixed6,0.0,0.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16623,50,0.093269,STOP,cot_answered,food writer,Cooking
+5ab48ec25542991779162cdc,ircot_fixed6,0.0,0.0,1.0,0.5,1.0,1.0,1.0,1.0,2,1,3,16650,77,0.085978,STOP,cot_answered,Tottenham Hotspur Football Club,Spurs
+5a8f141e55429918e830d181,ircot_fixed6,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,2,1,3,16762,65,0.083015,STOP,cot_answered,Victorian England,Victorian England
+5aded1595542995ec70e8f29,ircot_fixed6,0.0,0.8571428571428571,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16759,39,0.078688,STOP,cot_answered,14 December 1980,born 14 December 1980
+5a7e1cad55429965cec5ea75,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,2,1,3,16505,79,0.089042,STOP,cot_answered,yes,yes
+5adf37785542992d7e9f92d3,ircot_fixed6,0.0,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16279,55,0.093491,STOP,cot_answered,alternate,alternate uniform
+5ae1e9635542997f29b3c19e,ircot_fixed6,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2,1,3,16643,63,0.083771,STOP,cot_answered,Grand Junction Regional Airport,Grand Junction Regional Airport

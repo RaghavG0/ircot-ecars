@@ -1,9 +1,14 @@
 # Results
 
-**No experiment results are committed yet.** This folder receives run outputs,
-which are git-ignored by default (every subfolder of `results/`, `results/*.csv`,
-`results/*.json`). Commit a results file only once it comes from a complete run
-of the protocol in `docs/experiments.md`.
+This folder receives run outputs, which are git-ignored by default (every
+subfolder of `results/`, `results/*.csv`, `results/*.json`). The one exception is
+`results/published/`, which holds the compact outputs of complete runs of the
+protocol in `docs/experiments.md`:
+
+* `published/flan-t5-large_t4/`: HotpotQA, Flan-T5-large on a T4, tune and
+  test. Metrics, per-question CSVs, configs, summaries, the chosen ECARS
+  setting and the environment. Prediction records are left out (30 MB). Report:
+  `docs/results_report.md`.
 
 ## Layout
 

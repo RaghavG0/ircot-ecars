@@ -1,0 +1,57 @@
+{
+  "n": 100,
+  "system": "ircot_fixed3",
+  "answer": {
+    "em": 0.52,
+    "f1": 0.6576118326118326
+  },
+  "retrieval": {
+    "set_recall": 0.925,
+    "mrr": 0.9039285714285714,
+    "recall@2": 0.625,
+    "precision@2": 0.625,
+    "ndcg@2": 0.6759162367444562,
+    "recall@5": 0.755,
+    "precision@5": 0.302,
+    "ndcg@5": 0.747480975504179,
+    "recall@10": 0.915,
+    "precision@10": 0.18300000000000002,
+    "ndcg@10": 0.8134479085910585,
+    "recall@15": 0.925,
+    "precision@15": 0.12333333333333334,
+    "ndcg@15": 0.8168685702724129,
+    "answer_in_pool": 0.85
+  },
+  "efficiency": {
+    "avg_retrieval_calls": 1.98,
+    "avg_iterations": 0.98,
+    "avg_reasoning_steps": 1.97,
+    "avg_retrieved_docs": 11.88,
+    "avg_pool_size": 9.71,
+    "total_retrieved_docs": 1188,
+    "avg_llm_calls": 2.97,
+    "avg_input_tokens": 16304.84,
+    "avg_output_tokens": 64.09,
+    "total_input_tokens": 1630484,
+    "total_output_tokens": 6409,
+    "avg_latency_s": 0.10369721,
+    "median_latency_s": 0.0903375,
+    "avg_llm_latency_s": 20.55417323,
+    "error_rate": 0.0,
+    "avg_llm_calls_by_purpose": {
+      "reason": 1.97,
+      "read": 1.0
+    },
+    "stop_reasons": {
+      "STOP:cot_answered": 99,
+      "BUDGET_EXHAUSTED:fixed_retrieval_budget": 1
+    },
+    "avg_cost_usd": null
+  },
+  "run": "colab/hotpotqa/tune/ircot_fixed3",
+  "split": "tune",
+  "llm": {
+    "provider": "hf_local",
+    "model": "google/flan-t5-large"
+  }
+}

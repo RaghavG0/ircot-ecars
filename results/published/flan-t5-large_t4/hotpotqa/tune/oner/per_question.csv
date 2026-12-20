@@ -1,0 +1,101 @@
+qid,system,em,f1,set_recall,recall@2,recall@5,recall@15,mrr,answer_in_pool,retrieval_calls,iterations,llm_calls,input_tokens,output_tokens,latency_s,stop_decision,stop_reason,final_answer,gold
+5a89fc305542993b751ca9dc,oner,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5399,12,11.38985,STOP,single_retrieval,Pigman's Bar-B-Que,Pigman's Bar-B-Que
+5a74f5155542993748c89750,oner,0.0,0.5,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5579,6,6.426594,STOP,single_retrieval,Kemess Mine,The Colomac Mine
+5a8e8f6f5542995085b37451,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5607,7,6.48433,STOP,single_retrieval,Jingjiang,Jingjiang
+5aba6f3e55429955dce3ee21,oner,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,1,0,1,5342,4,5.740248,STOP,single_retrieval,Dragon TV,Dragon TV
+5ac2ed41554299218029db96,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5677,4,6.678227,STOP,single_retrieval,Monstera,Monstera
+5ab3c05d55429969a97a81aa,oner,0.0,0.6666666666666666,1.0,0.5,0.5,1.0,1.0,1.0,1,0,1,5267,3,5.70266,STOP,single_retrieval,five,five times
+5a8bae135542996e8ac889b6,oner,0.0,0.8,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5607,6,6.526543,STOP,single_retrieval,Roy Scheider,Roy Richard Scheider
+5ae74818554299572ea547ad,oner,0.0,0.4,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5772,7,7.00625,STOP,single_retrieval,Boston and Lowell Railroad,Boston and Maine Railroad's Southern Division
+5a847e0a5542990548d0b2c3,oner,0.0,0.8,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5277,6,5.865427,STOP,single_retrieval,Deb Lacusta,"Deborah ""Deb"" Lacusta"
+5adfcb5455429906c02daa48,oner,1.0,1.0,1.0,0.5,1.0,1.0,0.5,1.0,1,0,1,5271,7,5.935104,STOP,single_retrieval,Father Dougal McGuire,Father Dougal McGuire
+5a81967a55429926c1cdad44,oner,0.0,0.0,0.5,0.0,0.5,0.5,0.25,0.0,1,0,1,5701,5,6.698436,STOP,single_retrieval,Graveyard,Thrushcross Grange
+5ac1d4ad5542994d76dccef7,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5636,5,6.580271,STOP,single_retrieval,Figaro,Figaro
+5ae4075b55429970de88d87a,oner,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,1,0,1,5534,8,6.413405,STOP,single_retrieval,Nikita Khrushchev,Nikita Khrushchev
+5a7625c7554299109176e668,oner,0.0,0.0,0.5,0.0,0.0,0.5,0.1111111111111111,0.0,1,0,1,5566,5,6.391066,STOP,single_retrieval,Talking Dead,Comedy Film Nerds
+5a8b051255429971feec460e,oner,0.0,0.6666666666666666,1.0,0.5,0.5,1.0,1.0,1.0,1,0,1,5525,6,6.528415,STOP,single_retrieval,Pat McCarran,U.S. Senator Pat McCarran
+5abbdaac5542992ccd8e7fc0,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,1,0,1,5277,3,5.854375,STOP,single_retrieval,yes,yes
+5ac4e593554299076e296e37,oner,0.0,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5581,3,6.540704,STOP,single_retrieval,guitar,rhythm guitar
+5abae88c554299660624167e,oner,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,1,0,1,5671,6,6.850136,STOP,single_retrieval,Pantherinae,Pantherinae
+5adf5fa65542993a75d264db,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5751,3,6.868369,STOP,single_retrieval,2012,1963
+5a771ead55429966f1a36c7c,oner,0.0,0.0,1.0,0.0,0.5,1.0,0.3333333333333333,1.0,1,0,1,5310,5,6.03953,STOP,single_retrieval,Drew Barrymore,Ken Howard
+5a778ce55542995d831811c0,oner,0.0,0.0,0.5,0.5,0.5,0.5,0.5,0.0,1,0,1,5729,8,7.063464,STOP,single_retrieval,"Kalamazoo, Michigan","Bell's Brewery, Inc."
+5ae47fe255429913cc204482,oner,0.0,0.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5740,5,6.861987,STOP,single_retrieval,Calais,sedan and station wagon
+5a7322a25542991f9a20c634,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5449,7,6.481572,STOP,single_retrieval,Metropolitan Life Insurance Company Tower,The Metropolitan Life Insurance Company Tower
+5ae1bf46554299234fd042e6,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5637,3,6.73979,STOP,single_retrieval,yes,yes
+5a78f3d255429970f5fffdf1,oner,0.0,0.0,1.0,0.5,1.0,1.0,0.5,1.0,1,0,1,5494,4,6.326915,STOP,single_retrieval,Federal Assembly,Bern
+5add4f3a5542997545bbbd2c,oner,0.0,0.18181818181818182,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5520,7,5.923877,STOP,single_retrieval,Lord's Resistance Army,United Holy Salvation Army and Uganda Christian Army/Movement
+5add67915542992200553af8,oner,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1,0,1,5425,4,6.308997,STOP,single_retrieval,Viktor,The Crowned Prince of the Philadelphia Mob
+5a90b7f355429916514e752d,oner,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5473,3,6.266253,STOP,single_retrieval,Paris,Paris
+5ae2fffe55429928c423959c,oner,0.0,0.6666666666666666,1.0,0.5,0.5,1.0,1.0,1.0,1,0,1,5660,3,6.605174,STOP,single_retrieval,Republican,Republican Party.
+5a71646e5542994082a3e80e,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5430,4,6.312488,STOP,single_retrieval,THG,Tetrahydrogestrinone
+5a886c0c55429938390d3f51,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5295,7,6.118277,STOP,single_retrieval,Australian Broadcasting Corporation,Amazon.com
+5adff1a255429925eb1afb5e,oner,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,1,0,1,5320,4,5.450116,STOP,single_retrieval,integrated circuit,integrated circuit
+5a84b2995542994c784dda11,oner,0.0,0.16666666666666669,1.0,0.5,0.5,1.0,1.0,1.0,1,0,1,5266,4,5.926575,STOP,single_retrieval,Black Mass,"She has appeared in films such as "" Black Mass"", ""The Other Boleyn Girl"", ""Wild Child"", ""Atonement"", ""Maleficent"", ""The Three Musketeers"" and ""The Dark Knight Rises""."
+5a7c75045542990527d554b2,oner,0.0,0.5,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5562,6,6.516694,STOP,single_retrieval,Nick Grinde,Nick Grindé
+5ade45c75542992fa25da720,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5436,4,6.206669,STOP,single_retrieval,Stanford University,Stanford University
+5a89f58f5542992e4fca84af,oner,1.0,1.0,1.0,0.5,0.5,1.0,0.5,1.0,1,0,1,5560,6,5.988253,STOP,single_retrieval,Borwick railway station,Borwick railway station
+5a75e3845542994ccc91864e,oner,0.0,0.888888888888889,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5265,10,6.254881,STOP,single_retrieval,Madam C. J. Walker Medal,Madam C. J. Walker
+5a7f5f655542994857a7670b,oner,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5746,5,6.86568,STOP,single_retrieval,President of Pakistan,President of Pakistan
+5abbd7985542992ccd8e7fb8,oner,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,1,0,1,5608,6,6.086578,STOP,single_retrieval,artists' lofts,artists' lofts
+5a8a4a4055429930ff3c0d77,oner,0.0,0.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5712,6,6.176958,STOP,single_retrieval,Jon M. Chu,Anne Fletcher
+5ab2beba554299166977408f,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5277,4,5.964793,STOP,single_retrieval,Prince Charles,George III
+5a72abb95542992359bc3162,oner,1.0,1.0,0.5,0.5,0.5,0.5,1.0,1.0,1,0,1,5523,4,6.509754,STOP,single_retrieval,Smith!,Smith!
+5a83431d5542993344745ff5,oner,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,1,0,1,5472,6,5.720735,STOP,single_retrieval,"San Jose, California","San Jose, California"
+5a8765ad5542996e4f3087cf,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5747,6,6.976279,STOP,single_retrieval,Robert Florey,Robert Florey
+5a7ca74c55429907fabeefe9,oner,0.0,0.8,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5457,7,6.446925,STOP,single_retrieval,Edward Keonjian,Dr. Edward Keonjian
+5a89fb525542993b751ca9d6,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5667,7,6.921329,STOP,single_retrieval,Anna Clyne,Anna Clyne
+5ade86b255429939a52fe8e0,oner,0.0,0.6666666666666666,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5497,3,6.269477,STOP,single_retrieval,Boston,"Boston, Massachusetts"
+5ae005b555429942ec259bec,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5750,4,6.859886,STOP,single_retrieval,1905,1866
+5ae0038655429925eb1afbe0,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5755,5,6.90084,STOP,single_retrieval,Tea Moderna,Tea Moderna
+5ac2920555429921a00aafc9,oner,0.0,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5724,3,6.701995,STOP,single_retrieval,Istanbul,"Istanbul, Turkey"
+5ae455d45542996836b02c7b,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5523,4,6.51713,STOP,single_retrieval,Gary Russell,Hans Rosenfeldt
+5a7e32905542991319bc943b,oner,1.0,1.0,1.0,0.0,0.0,1.0,0.14285714285714285,1.0,1,0,1,5372,4,6.017708,STOP,single_retrieval,curling,Curling
+5a7f296f55429934daa2fd10,oner,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5788,3,7.051494,STOP,single_retrieval,1974,1974
+5a7929c8554299029c4b5f11,oner,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5780,6,7.111261,STOP,single_retrieval,Black Mouth Cur,Old German Shepherd Dog
+5ab8869155429916710eb081,oner,0.0,0.8,1.0,0.5,1.0,1.0,0.5,1.0,1,0,1,5550,8,6.600904,STOP,single_retrieval,EA-18G Growler,Boeing EA-18G Growler
+5ab811e95542995dae37ea22,oner,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5651,8,6.977372,STOP,single_retrieval,Wiz Khalifa,Wiz Khalifa
+5a7528e955429929fddd850e,oner,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5712,6,6.196987,STOP,single_retrieval,Reunions magazine,Money
+5a80de9b55429938b6142226,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5616,7,6.135218,STOP,single_retrieval,St. Johns River,310 mi long
+5a78c69e55429974737f787c,oner,0.0,0.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5311,6,6.125198,STOP,single_retrieval,Ronnie Radke,Dave Brockie
+5a84b5975542991dd0999da3,oner,0.0,0.3333333333333333,1.0,0.0,0.0,1.0,0.16666666666666666,1.0,1,0,1,5579,6,6.727231,STOP,single_retrieval,Bishop of Ely,Province of Canterbury
+5a79311755429970f5fffe67,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5473,4,6.396595,STOP,single_retrieval,1939,1962
+5ab2b2a7554299295394681d,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,1,0,1,5728,3,6.050589,STOP,single_retrieval,yes,yes
+5a8e07b25542995085b3738d,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5456,6,5.771014,STOP,single_retrieval,Skyscraper,Skyscraper
+5abbdf8055429931dba145bb,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5518,3,6.412968,STOP,single_retrieval,Walmart,Prada
+5add4dd35542992ae4cec507,oner,0.0,0.1818181818181818,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5736,24,6.97994,STOP,single_retrieval,"His recordings are typified by a combination of electronic sound sources, live instrumental playing and digital signal processing",drum and bass electronic musician
+5ab797af5542995dae37e96c,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,1.0,1,0,1,5707,3,6.766557,STOP,single_retrieval,2012,2005
+5a8b429f5542995d1e6f132c,oner,0.0,0.6666666666666666,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5275,3,5.935013,STOP,single_retrieval,2015,Since 2015
+5ae6c0f35542991bbc97616f,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5709,3,6.768615,STOP,single_retrieval,pitcher,first baseman and third baseman
+5a7296815542991f9a20c515,oner,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5767,7,7.26853,STOP,single_retrieval,Samantha Cristoforetti,Samantha Cristoforetti
+5ac458f8554299204fd21f2a,oner,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5709,3,6.787477,STOP,single_retrieval,niece,niece
+5ae048a255429924de1b708e,oner,1.0,1.0,0.5,0.5,0.5,0.5,1.0,1.0,1,0,1,5673,4,6.789653,STOP,single_retrieval,Catwoman,Catwoman
+5a85c3a15542992a431d1b97,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5736,6,6.236093,STOP,single_retrieval,Ubisoft,Massive Entertainment
+5a773ec45542994aec3b7245,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5363,6,6.192849,STOP,single_retrieval,Simone Bolelli,Simone Bolelli
+5a7570a65542996c70cfaefd,oner,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,1,0,1,5794,3,7.302237,STOP,single_retrieval,Illinois,Illinois
+5a875fee5542996e4f3087ab,oner,0.0,0.0,1.0,0.5,0.5,1.0,1.0,1.0,1,0,1,5516,10,6.62948,STOP,single_retrieval,Hydrocotyle umbellata,Lysiloma
+5a7f9cb55542995d8a8ddec1,oner,1.0,1.0,1.0,0.5,0.5,1.0,0.5,1.0,1,0,1,5594,3,6.518889,STOP,single_retrieval,2002,2002
+5a7c290c5542990527d55468,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5624,3,5.968991,STOP,single_retrieval,Oklahoma,Oklahoma
+5add38355542990dbb2f7dd0,oner,1.0,1.0,1.0,0.5,0.5,1.0,1.0,1.0,1,0,1,5434,3,6.22538,STOP,single_retrieval,American,American
+5ac5484d5542994611c8b48d,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5260,23,6.601834,STOP,single_retrieval,"According to the 2011 census, the total population of the United Kingdom was around 63,182,000.","143,007"
+5a7a650355429941d65f2615,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5401,10,6.511693,STOP,single_retrieval,Lecrae Devaughn Moore,Lecrae Devaughn Moore
+5ade00855542997dc7907118,oner,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5384,6,5.758767,STOP,single_retrieval,New York Shakespeare Festival,New York Shakespeare Festival
+5ae3249555429928c423962f,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5744,10,6.363472,STOP,single_retrieval,between World War I and World War II,between World War I and World War II
+5a817f6655429938b6142349,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5355,6,6.188605,STOP,single_retrieval,Tori Amos,Tori Amos
+5ac2716f5542992f1f2b38cb,oner,0.0,0.6666666666666666,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5296,4,5.416935,STOP,single_retrieval,rural areas,rural
+5ab7fa4f5542993667794080,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5383,5,6.29263,STOP,single_retrieval,Presbyterian University College,Presbyterian University College
+5ab6a261554299710c8d1f07,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,1.0,1,0,1,5608,6,6.070102,STOP,single_retrieval,Bakshi Billa,Lehmber Hussainpuri
+5ab3306a55429969a97a80fd,oner,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5613,6,6.721642,STOP,single_retrieval,Walt Disney Productions,Walt Disney Productions
+5a726ba35542997f827839c0,oner,0.0,0.0,0.5,0.5,0.5,0.5,0.5,0.0,1,0,1,5469,4,6.294289,STOP,single_retrieval,Jackie Stewart,Mark Neary Donohue Jr.
+5a7c465a5542990527d5547f,oner,1.0,1.0,0.5,0.5,0.5,0.5,1.0,1.0,1,0,1,5695,5,6.81357,STOP,single_retrieval,David Starkey,David Starkey
+5a7263e05542997f82783998,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,1.0,1,0,1,5313,4,6.07745,STOP,single_retrieval,Buncle,Bonkyll Castle
+5ab900045542991b5579f0c0,oner,0.0,0.5,0.5,0.5,0.5,0.5,0.5,0.0,1,0,1,5642,4,6.704445,STOP,single_retrieval,New York,"Midtown Manhattan in New York City,"
+5a865e8a55429960ec39b67a,oner,0.0,0.0,1.0,0.5,1.0,1.0,0.5,0.0,1,0,1,5341,3,6.019223,STOP,single_retrieval,no,yes
+5ab934465542996be202043e,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,1,0,1,5757,3,6.829174,STOP,single_retrieval,yes,yes
+5ab5ceb65542997d4ad1f1e2,oner,0.0,0.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5331,4,6.111516,STOP,single_retrieval,food writer,Cooking
+5ab48ec25542991779162cdc,oner,0.0,0.0,1.0,0.5,1.0,1.0,1.0,1.0,1,0,1,5362,8,6.279222,STOP,single_retrieval,Tottenham Hotspur Football Club,Spurs
+5a8f141e55429918e830d181,oner,0.0,0.0,0.5,0.5,0.5,0.5,1.0,0.0,1,0,1,5493,3,6.298613,STOP,single_retrieval,London,Victorian England
+5aded1595542995ec70e8f29,oner,0.0,0.8571428571428571,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5502,5,6.342623,STOP,single_retrieval,14 December 1980,born 14 December 1980
+5a7e1cad55429965cec5ea75,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,1,0,1,5513,3,6.451343,STOP,single_retrieval,yes,yes
+5adf37785542992d7e9f92d3,oner,0.0,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5612,3,6.54598,STOP,single_retrieval,alternate,alternate uniform
+5ae1e9635542997f29b3c19e,oner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,0,1,5518,6,6.549466,STOP,single_retrieval,Grand Junction Regional Airport,Grand Junction Regional Airport

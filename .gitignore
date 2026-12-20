@@ -25,6 +25,7 @@ data/processed/*
 indexes/
 .cache/
 results/*/
+!results/published/
 results/*.csv
 results/*.json
 results/figures/

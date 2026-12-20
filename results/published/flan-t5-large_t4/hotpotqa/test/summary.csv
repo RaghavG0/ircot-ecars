@@ -1,0 +1,12 @@
+run,split,system,n,em,f1,set_recall,answer_in_pool,avg_retrieval_calls,avg_llm_calls,avg_input_tokens,avg_output_tokens,avg_latency_s,avg_retrieved_docs,avg_cost_usd
+colab/hotpotqa/test/ecars_soft_mean1_extractive_qa,test,ecars,500,0.492,0.5991417027417028,0.887,0.844,1.986,3.63,14926.394,121.58,2.229870238,11.916,
+colab/hotpotqa/test/ircot,test,ircot,500,0.492,0.5991417027417028,0.887,0.844,1.994,2.994,16423.342,66.528,20.938798164,11.964,
+colab/hotpotqa/test/ircot_fixed1,test,ircot_fixed1,500,0.416,0.5231020202020202,0.764,0.682,1.0,1.0,5523.41,5.36,7.892358752,6.0,
+colab/hotpotqa/test/ircot_fixed2,test,ircot_fixed2,500,0.492,0.5991417027417028,0.887,0.844,1.986,2.0,10970.292,54.454,0.071399286,11.916,
+colab/hotpotqa/test/ircot_fixed3,test,ircot_fixed3,500,0.492,0.5991417027417028,0.887,0.844,1.99,2.986,16378.81,66.296,0.08493199,11.94,
+colab/hotpotqa/test/ircot_fixed4,test,ircot_fixed4,500,0.492,0.5991417027417028,0.887,0.844,1.992,2.99,16401.218,66.404,0.083432908,11.952,
+colab/hotpotqa/test/ircot_fixed5,test,ircot_fixed5,500,0.492,0.5991417027417028,0.887,0.844,1.994,2.992,16412.264,66.482,0.082520566,11.964,
+colab/hotpotqa/test/ircot_fixed6,test,ircot_fixed6,500,0.492,0.5991417027417028,0.887,0.844,1.994,2.994,16423.342,66.528,0.083593172,11.964,
+colab/hotpotqa/test/ircot_fixed7,test,ircot_fixed7,500,0.492,0.5991417027417028,0.887,0.844,1.994,2.994,16423.342,66.528,0.083913834,11.964,
+colab/hotpotqa/test/ircot_fixed8,test,ircot_fixed8,500,0.492,0.5991417027417028,0.887,0.844,1.994,2.994,16423.342,66.528,0.083932018,11.964,
+colab/hotpotqa/test/oner,test,oner,500,0.426,0.5366690198690198,0.857,0.778,1.0,1.0,5531.602,5.43,6.47084601,15.0,
