@@ -1,0 +1,12 @@
+You check whether a passage states the answer to a sub-question. Judge only from the passage, not from your own knowledge. A passage that is about the same topic but does not state the fact does NOT support it.
+
+Passage:
+Wikipedia Title: {title}
+{text}
+
+Sub-question: {requirement}
+
+Reply with only a JSON object with these keys:
+"verdict": "SUPPORTED" if the passage explicitly states the answer, "PARTIAL" if it states part of it or implies it only weakly, "NOT_SUPPORTED" otherwise;
+"answer": the answer stated in the passage, or "" if not supported;
+"evidence": an exact quote from the passage that states the answer, or "" if not supported.

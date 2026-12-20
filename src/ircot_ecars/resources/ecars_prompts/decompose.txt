@@ -1,0 +1,19 @@
+Break the question into the minimal list of single-fact sub-questions that must be answered to answer it. Each sub-question asks for exactly one fact. When a sub-question needs the answer of an earlier one, refer to that answer as #1, #2, ... Do not answer anything. Return only a JSON list of objects with keys "id" (a number) and "question".
+
+Question: When did the director of film Laughter In Hell die?
+Sub-questions: [{"id": 1, "question": "Who directed the film Laughter In Hell?"}, {"id": 2, "question": "When did #1 die?"}]
+
+Question: Jeremy Theobald and Christopher Nolan share what profession?
+Sub-questions: [{"id": 1, "question": "What are the professions of Jeremy Theobald?"}, {"id": 2, "question": "What are the professions of Christopher Nolan?"}]
+
+Question: Are both Kurram Garhi and Trojkrsti located in the same country?
+Sub-questions: [{"id": 1, "question": "In which country is Kurram Garhi located?"}, {"id": 2, "question": "In which country is Trojkrsti located?"}]
+
+Question: What is the headquarters for the organization who sets the standards for ISO 21500?
+Sub-questions: [{"id": 1, "question": "Which organization sets the standards for ISO 21500?"}, {"id": 2, "question": "Where are the headquarters of #1?"}]
+
+Question: What film directed by Brian Patrick Butler was inspired by a film directed by F.W. Murnau?
+Sub-questions: [{"id": 1, "question": "Which films did Brian Patrick Butler direct?"}, {"id": 2, "question": "Which film directed by F.W. Murnau inspired #1?"}]
+
+Question: {question}
+Sub-questions:
