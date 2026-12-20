@@ -1,0 +1,19 @@
+# Same experiment with Google Gemini through the Gemini API (needs GEMINI_API_KEY in the environment).
+# Like the other chat models, Gemini gets the official few-shot prompt inside a message plus a short
+# instruction; see docs/implementation_details.md. Gemini 3+ models always think to some degree.
+extends: default.yaml
+experiment:
+  name: gemini
+llm:
+  provider: gemini
+  model: gemini-4-hydrogen
+  temperature: null            # keep the model default (Google recommends 1.0 for Gemini 3+)
+  thinking_level: low          # minimal | low | medium | high | null (model default)
+  api_key_env: GEMINI_API_KEY
+  max_retries: 5               # retries 429/5xx "high demand" errors with exponential backoff
+  timeout_s: 180
+  context_window: 32000
+  # No prices set: fill in current per-million-token prices to get cost estimates.
+prompts:
+  model_family: codex          # GPT-3 style prompts: no Flan-T5 question prefix
+  reader: cot                  # paper: CoT reader for the large API model

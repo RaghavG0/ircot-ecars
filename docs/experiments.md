@@ -96,7 +96,7 @@ python scripts/run_ecars.py --config configs/ecars.yaml --split test \
     --set ecars.coverage.threshold=<chosen> --set ecars.coverage.aggregation=<chosen>
 ```
 
-Switch the model with a config (`configs/anthropic.yaml`, `configs/ollama.yaml`)
+Switch the model with a config (`configs/anthropic.yaml`, `configs/gemini.yaml`, `configs/ollama.yaml`)
 or `--set llm.model=...`. Use `--limit N` for a quick partial run.
 
 ## 6. Cost and time (estimates, not measurements)

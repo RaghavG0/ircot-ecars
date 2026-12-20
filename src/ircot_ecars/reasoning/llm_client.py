@@ -14,14 +14,19 @@ Providers
 ---------
 * ``hf_local`` – a Hugging Face seq2seq or causal LM run locally, greedy decoding.
 * ``anthropic`` – Claude via the official ``anthropic`` SDK.
+* ``gemini`` – Google Gemini via the REST ``generateContent`` endpoint (no extra dependency).
 * ``openai_compatible`` – any server speaking the OpenAI chat API (Ollama, vLLM, ...).
 * ``mock`` – :class:`ScriptedLLM`, for tests and the offline smoke run.
 """
 
 from __future__ import annotations
 
+import json
 import os
+import socket
 import time
+import urllib.error
+import urllib.request
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass, field
@@ -36,6 +41,10 @@ logger = get_logger(__name__)
 
 class LLMError(RuntimeError):
     """Any failure to obtain a usable generation (API error, refusal, bad output)."""
+
+
+class LLMQuotaError(LLMError):
+    """The provider's usage quota is used up; retrying within the run will not help."""
 
 
 class LLMTimeoutError(LLMError):
@@ -365,6 +374,140 @@ class AnthropicLLM(LLMClient):
         )
 
 
+# --------------------------------------------------------------------------- Gemini
+class GeminiLLM(LLMClient):
+    """Google Gemini through the REST ``generateContent`` endpoint (standard library only).
+
+    The key is read from an environment variable (default ``GEMINI_API_KEY``) and sent
+    in the ``x-goog-api-key`` header, never in the URL. Thought parts are dropped from
+    the text; thinking tokens are counted as output tokens because they are billed as
+    output. Overload (429, 500, 503) and timeouts are retried with exponential backoff.
+    """
+
+    API_ROOT = "https://generativelanguage.googleapis.com/v1beta"
+    RETRY_STATUS = (429, 500, 502, 503, 504)
+    MAX_RETRY_WAIT_S = 120.0
+
+    def __init__(self, model: str = "gemini-4-hydrogen", max_new_tokens: int = 200,
+                 temperature: float | None = None, thinking_level: str | None = None,
+                 api_key_env: str | None = None, base_url: str | None = None, timeout_s: float = 120.0,
+                 max_retries: int = 5, transport: Callable[[str, bytes, dict[str, str], float], dict[str, Any]]
+                 | None = None, **kwargs: Any) -> None:
+        super().__init__(model=model, max_new_tokens=max_new_tokens, **kwargs)
+        env_names = [api_key_env] if api_key_env else ["GEMINI_API_KEY", "GOOGLE_API_KEY"]
+        key = next((os.environ[n] for n in env_names if os.environ.get(n)), None)
+        if not key:
+            raise LLMError(f"Set {' or '.join(env_names)} to use provider gemini")
+        self._key = key
+        self.temperature = temperature
+        self.thinking_level = thinking_level
+        self.api_root = (base_url or self.API_ROOT).rstrip("/")
+        self.timeout_s = timeout_s
+        self.max_retries = max_retries
+        self._transport = transport or _http_post_json
+        # Thinking tokens count against maxOutputTokens on Gemini, so leave room for them.
+        self.request_max_tokens = 16000
+
+    def _decoding_params(self) -> dict[str, Any]:
+        return {"temperature": self.temperature, "thinking_level": self.thinking_level}
+
+    def _generate(self, prompt: PromptParts, max_new_tokens: int) -> LLMResponse:
+        parts = [{"text": prompt.prefix}] if prompt.prefix else []
+        parts.append({"text": prompt.suffix})
+        generation: dict[str, Any] = {"maxOutputTokens": self.request_max_tokens}
+        if self.temperature is not None:
+            generation["temperature"] = self.temperature
+        if self.thinking_level:
+            generation["thinkingConfig"] = {"thinkingLevel": self.thinking_level}
+        body: dict[str, Any] = {"contents": [{"role": "user", "parts": parts}], "generationConfig": generation}
+        if prompt.instruction:
+            body["systemInstruction"] = {"parts": [{"text": prompt.instruction}]}
+        url = f"{self.api_root}/models/{self.model}:generateContent"
+        headers = {"Content-Type": "application/json", "x-goog-api-key": self._key}
+        payload = json.dumps(body).encode("utf-8")
+        start = time.perf_counter()
+        for attempt in range(self.max_retries + 1):
+            try:
+                data = self._transport(url, payload, headers, self.timeout_s)
+                break
+            except _HTTPStatusError as exc:
+                daily = any("PerDay" in q for q in exc.quota_ids)
+                if daily or (exc.retry_after_s or 0) > self.MAX_RETRY_WAIT_S:
+                    # Waiting will not help within a run (e.g. the free tier's requests-per-day cap).
+                    hours = (exc.retry_after_s or 0) / 3600
+                    raise LLMQuotaError(f"Gemini quota exhausted for {self.model} "
+                                        f"({', '.join(exc.quota_ids) or 'quota'}; resets in about {hours:.1f} h). "
+                                        "Use another model, wait, or enable billing.") from exc
+                if exc.status not in self.RETRY_STATUS or attempt == self.max_retries:
+                    raise LLMError(f"Gemini API error {exc.status}: {exc.message}") from exc
+                problem = f"HTTP {exc.status}"
+                retry_after = exc.retry_after_s
+            except TimeoutError as exc:
+                if attempt == self.max_retries:
+                    raise LLMTimeoutError(f"Gemini request timed out after {attempt + 1} attempts") from exc
+                problem = "timeout"
+                retry_after = None
+            delay = retry_after if retry_after is not None else min(60.0, 2.0 * 2 ** attempt)
+            logger.warning("Gemini %s on attempt %d; retrying in %.0fs", problem, attempt + 1, delay)
+            time.sleep(delay)
+        latency = time.perf_counter() - start
+        candidates = data.get("candidates") or []
+        if not candidates:
+            reason = (data.get("promptFeedback") or {}).get("blockReason", "no candidates")
+            raise LLMError(f"Gemini returned no answer ({reason})")
+        candidate = candidates[0]
+        finish = candidate.get("finishReason")
+        if finish in ("SAFETY", "RECITATION", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII"):
+            raise LLMError(f"Gemini blocked the response (finishReason={finish})")
+        text = "".join(part.get("text", "") for part in (candidate.get("content") or {}).get("parts", [])
+                       if not part.get("thought"))
+        usage = data.get("usageMetadata") or {}
+        cached = int(usage.get("cachedContentTokenCount", 0) or 0)
+        return LLMResponse(
+            text=text, model=str(data.get("modelVersion") or self.model),
+            input_tokens=int(usage.get("promptTokenCount", 0) or 0) - cached,
+            output_tokens=int(usage.get("candidatesTokenCount", 0) or 0) + int(usage.get("thoughtsTokenCount", 0) or 0),
+            cache_read_tokens=cached, latency_s=latency, stop_reason=finish,
+        )
+
+
+class _HTTPStatusError(Exception):
+    def __init__(self, status: int, message: str, retry_after_s: float | None = None,
+                 quota_ids: Sequence[str] = ()) -> None:
+        super().__init__(f"{status}: {message}")
+        self.status = status
+        self.message = message
+        self.retry_after_s = retry_after_s  # from google.rpc.RetryInfo, when the API sends one
+        self.quota_ids = list(quota_ids)  # from google.rpc.QuotaFailure, e.g. "...PerDay..."
+
+
+def _http_post_json(url: str, payload: bytes, headers: dict[str, str], timeout_s: float) -> dict[str, Any]:
+    """POST JSON with the standard library; raises _HTTPStatusError or TimeoutError."""
+    request = urllib.request.Request(url, data=payload, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(request, timeout=timeout_s) as response:
+            result: dict[str, Any] = json.loads(response.read().decode("utf-8"))
+            return result
+    except urllib.error.HTTPError as exc:
+        message, retry_after, quota_ids = "", None, []
+        try:
+            error = json.loads(exc.read().decode("utf-8")).get("error", {})
+            message = str(error.get("message", "")).split("\n")[0]
+            for detail in error.get("details", []):
+                kind = str(detail.get("@type", ""))
+                if kind.endswith("RetryInfo") and str(detail.get("retryDelay", "")).endswith("s"):
+                    retry_after = float(detail["retryDelay"][:-1])
+                if kind.endswith("QuotaFailure"):
+                    quota_ids += [str(v.get("quotaId", "")) for v in detail.get("violations", [])]
+        except Exception:  # error bodies are not always JSON
+            message = exc.reason if isinstance(exc.reason, str) else ""
+        raise _HTTPStatusError(exc.code, message[:300], retry_after, quota_ids) from exc
+    except urllib.error.URLError as exc:
+        if isinstance(exc.reason, TimeoutError | socket.timeout):
+            raise TimeoutError(str(exc.reason)) from exc
+        raise _HTTPStatusError(0, f"connection failed: {exc.reason}") from exc
+
+
 # --------------------------------------------------------------------------- OpenAI-compatible
 class OpenAICompatibleLLM(LLMClient):
     """Any OpenAI-compatible chat endpoint, e.g. a local Ollama or vLLM server."""
@@ -419,11 +562,15 @@ def build_llm(config: LLMConfig, script: Any = None) -> LLMClient:
         if script is None:
             raise LLMError("provider 'mock' needs a script (used by tests and the smoke run)")
         return ScriptedLLM(script, model=config.model, max_new_tokens=config.max_new_tokens, **common)
+    temperature = config.temperature if config.temperature is not None else 0.0
     if config.provider == "hf_local":
-        return HFLocalLLM(config.model, config.max_new_tokens, config.device, config.temperature, **common)
+        return HFLocalLLM(config.model, config.max_new_tokens, config.device, temperature, **common)
+    if config.provider == "gemini":
+        return GeminiLLM(config.model, config.max_new_tokens, config.temperature, config.thinking_level,
+                         config.api_key_env, config.base_url, config.timeout_s, config.max_retries, **common)
     if config.provider == "anthropic":
         return AnthropicLLM(config.model, config.max_new_tokens, config.effort, config.fallbacks, config.timeout_s,
                             config.max_retries, config.api_key_env, **common)
     return OpenAICompatibleLLM(config.model, config.max_new_tokens, config.base_url,
-                               config.api_key_env or "OPENAI_API_KEY", config.temperature, config.timeout_s,
+                               config.api_key_env or "OPENAI_API_KEY", temperature, config.timeout_s,
                                config.max_retries, **common)

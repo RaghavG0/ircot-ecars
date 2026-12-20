@@ -25,7 +25,7 @@ from typing import Any, Protocol
 from rapidfuzz import fuzz
 
 from ircot_ecars.datasets.schemas import Paragraph
-from ircot_ecars.reasoning.llm_client import LLMClient, LLMError, LLMResponse, PromptParts
+from ircot_ecars.reasoning.llm_client import LLMClient, LLMError, LLMQuotaError, LLMResponse, PromptParts
 from ircot_ecars.retrieval.base import tokenize
 
 VERDICT_SCORES = {"SUPPORTED": 1.0, "PARTIAL": 0.5, "NOT_SUPPORTED": 0.0}
@@ -99,6 +99,8 @@ class LLMSupportJudge:
         prompt = PromptParts(prefix="", suffix=prompt_text, instruction="Output only the JSON object.")
         try:
             response = self.llm.complete(prompt, purpose="judge", max_new_tokens=self.max_new_tokens)
+        except LLMQuotaError:
+            raise  # a used-up quota must end the run, not be recorded as an empty answer
         except LLMError as exc:
             return SupportVerdict(0.0, "ERROR", "", "", self.name, error=f"llm_error: {exc}")
         try:

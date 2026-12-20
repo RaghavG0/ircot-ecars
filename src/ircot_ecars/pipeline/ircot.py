@@ -24,7 +24,7 @@ from ircot_ecars.pipeline.evidence import EvidencePool
 from ircot_ecars.pipeline.state import PipelineState
 from ircot_ecars.pipeline.steps import run_reader, run_retrieval
 from ircot_ecars.pipeline.stopping import CoTExitPolicy, Decision, PolicyDecision, StoppingPolicy
-from ircot_ecars.reasoning.llm_client import LLMError
+from ircot_ecars.reasoning.llm_client import LLMError, LLMQuotaError
 from ircot_ecars.reasoning.reasoning_step import (
     AnswerGenerator,
     QueryGenerator,
@@ -83,6 +83,8 @@ class IRCoTPipeline:
             if policy.wants_reasoning(state):
                 try:
                     step = self.reasoner.generate(state.question, state.paragraphs, state.reasoning_steps)
+                except LLMQuotaError:
+                    raise  # a used-up quota must end the run, not be recorded as an empty answer
                 except LLMError as exc:
                     state.errors.append(f"reasoning_error: {exc}")
                     state.usage.add_error("reason")

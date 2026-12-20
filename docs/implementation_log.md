@@ -86,6 +86,26 @@ What the runs showed:
 The model download needed `HF_HUB_DISABLE_XET=1` in this environment because
 the network proxy blocks the Xet storage host; normal machines do not need it.
 
+## 4b. Gemini API check (2026-12-20)
+
+A `gemini` provider was added (REST `generateContent`, standard library only)
+and tried with a free-tier Gemini API key:
+
+* `gemini-4-hydrogen` and `gemini-4-helium` returned 503 "high demand" on every
+  try; the Pro models returned 429 (no free-tier quota).
+* `gemini-3.8-flash` worked. OneR on the first 10 tune questions: EM 0.8,
+  F1 0.96, set recall 1.0, about 10,800 input tokens per question. **Ten
+  questions are a plumbing check, not a result.** Latency is not meaningful:
+  it includes waits for 429/503 retries (1 s to 312 s per question).
+* IRCoT then hit the free tier's requests-per-day cap for that model after
+  fewer than 30 requests in total (the API said it resets in about 18 hours). The
+  client now stops a run cleanly on a daily-quota error, keeps the finished
+  questions, and resumes on the next run.
+
+At roughly 10 LLM calls per IRCoT question (more for ECARS), the protocol in
+`experiments.md` needs thousands of requests, so it needs a paid Gemini tier,
+another API, or a GPU.
+
 ## 5. Fixes made along the way
 
 * The sentence splitter treated "no." as an abbreviation, so "So the answer is:

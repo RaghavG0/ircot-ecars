@@ -100,18 +100,21 @@ class PricingConfig(_Strict):
 
 
 class LLMConfig(_Strict):
-    provider: Literal["hf_local", "anthropic", "openai_compatible", "mock"] = "hf_local"
+    provider: Literal["hf_local", "anthropic", "gemini", "openai_compatible", "mock"] = "hf_local"
     model: str = "google/flan-t5-large"
     max_new_tokens: int = Field(default=200, gt=0)
-    # Sampling temperature for providers that accept one (hf_local, openai_compatible).
-    # 0 means greedy decoding, as in the paper.
-    temperature: float = Field(default=0.0, ge=0)
+    # Sampling temperature for providers that accept one (hf_local, gemini, openai_compatible).
+    # 0 means greedy decoding, as in the paper. null means "use the provider's default"
+    # (Google recommends keeping Gemini 3+ models at their default of 1.0).
+    temperature: float | None = Field(default=0.0, ge=0)
     timeout_s: float = Field(default=120.0, gt=0)
     max_retries: int = Field(default=2, ge=0)
     # Anthropic only: effort level (thinking cannot be disabled on current models).
     effort: Literal["low", "medium", "high", "xhigh", "max"] | None = "low"
     # Anthropic only: server-side refusal fallbacks ("default" lets the API choose).
     fallbacks: Literal["default"] | None = "default"
+    # Gemini only: thinking level (thinking cannot be fully turned off on Gemini 3+); null = model default.
+    thinking_level: Literal["minimal", "low", "medium", "high"] | None = None
     base_url: str | None = None
     api_key_env: str | None = None
     device: str | None = None

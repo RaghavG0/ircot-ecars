@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from importlib import resources
 from typing import Any, Protocol
 
-from ircot_ecars.reasoning.llm_client import LLMClient, LLMError, LLMResponse, PromptParts
+from ircot_ecars.reasoning.llm_client import LLMClient, LLMError, LLMQuotaError, LLMResponse, PromptParts
 
 _REF = re.compile(r"#(\d+)")
 
@@ -102,6 +102,8 @@ class LLMRequirementExtractor:
                              instruction="Follow the instructions and output only the JSON list.")
         try:
             response = self.llm.complete(prompt, purpose="decompose", max_new_tokens=self.max_new_tokens)
+        except LLMQuotaError:
+            raise  # a used-up quota must end the run, not be recorded as an empty answer
         except LLMError as exc:
             return RequirementSet([Requirement("1", question)], source="fallback", error=f"llm_error: {exc}")
         try:

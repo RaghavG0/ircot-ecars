@@ -7,7 +7,7 @@ import time
 from ircot_ecars.datasets.schemas import Paragraph
 from ircot_ecars.pipeline.evidence import EvidencePool
 from ircot_ecars.pipeline.state import PipelineState, RetrievalEvent
-from ircot_ecars.reasoning.llm_client import LLMError
+from ircot_ecars.reasoning.llm_client import LLMError, LLMQuotaError
 from ircot_ecars.reasoning.reasoning_step import AnswerGenerator
 from ircot_ecars.retrieval.base import Retriever
 
@@ -36,6 +36,8 @@ def run_retrieval(state: PipelineState, retriever: Retriever, pool: EvidencePool
 def run_reader(state: PipelineState, reader: AnswerGenerator) -> None:
     try:
         out = reader.answer(state.question, state.paragraphs)
+    except LLMQuotaError:
+        raise  # a used-up quota must end the run, not be recorded as an empty answer
     except LLMError as exc:
         state.errors.append(f"reader_error: {exc}")
         state.usage.add_error("read")

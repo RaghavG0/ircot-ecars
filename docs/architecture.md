@@ -28,7 +28,7 @@ Every module has one job, and the scripts in `scripts/` are thin wrappers around
 | Abstraction | Where | Role |
 |---|---|---|
 | `Retriever` (Protocol) | `retrieval/base.py` | `retrieve(query, k) -> list[RetrievedDoc]`. BM25, dense, hybrid and reranking retrievers all satisfy it. |
-| `LLMClient` | `reasoning/llm_client.py` | `complete(PromptParts, purpose=...) -> LLMResponse`. Handles caching, timing, token accounting and error wrapping. Providers: `hf_local`, `anthropic`, `openai_compatible`, `mock`. |
+| `LLMClient` | `reasoning/llm_client.py` | `complete(PromptParts, purpose=...) -> LLMResponse`. Handles caching, timing, token accounting and error wrapping. Providers: `hf_local`, `anthropic`, `gemini`, `openai_compatible`, `mock`. |
 | `PromptBuilder` | `reasoning/prompts.py` | Builds IRCoT reasoning and reader prompts from the vendored demonstrations and fits them to the context window the way the official code does. |
 | `PipelineState` | `pipeline/state.py` | The explicit state object: question, current step, previous steps, retrieved docs, evidence pool, iteration, queries, final answer, token usage, latency, stop decision, errors and a trace. |
 | `EvidencePool` | `pipeline/evidence.py` | IRCoT's paragraph pool: fuzzy de-duplication, the 600-word skip rule and the 15-paragraph cap. |
@@ -100,6 +100,7 @@ on the command line with `--set section.key=value`.
 | `ircot_baseline.yaml` | IRCoT reproduction settings |
 | `ecars.yaml` | ECARS settings |
 | `anthropic.yaml` | Claude via the Anthropic API, Codex-style prompts, CoT reader |
+| `gemini.yaml` | Gemini via the Gemini API, Codex-style prompts, CoT reader |
 | `ollama.yaml` | Any OpenAI-compatible local server (Ollama, vLLM) |
 | `smoke.yaml` | Scripted mock LLM over the test fixtures; no downloads, no API |
 

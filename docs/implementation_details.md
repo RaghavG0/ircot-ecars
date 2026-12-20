@@ -40,6 +40,7 @@ deviates from the paper or the official code. Read it with
 |---|---|---|
 | `hf_local` | `HFLocalLLM` | Seq2seq (Flan-T5) or causal model. Greedy decoding, `max_new_tokens = 200`, as in the official LLM server. Output is cut at the first newline (GPT-3 used `stop="\n"`) |
 | `anthropic` | `AnthropicLLM` | Official SDK. Current Claude models always think, so `effort` (default `low`) replaces greedy decoding and runs are not bit-for-bit deterministic. The few-shot prefix is sent as a separate content block with `cache_control`. Server-side refusal fallbacks are on (`fallbacks: default`). A refusal raises `LLMError` |
+| `gemini` | `GeminiLLM` | Gemini REST `generateContent` with the standard library (no SDK). Key from `GEMINI_API_KEY`, sent as a header. Temperature and thinking level default to the model's own settings (Google recommends temperature 1.0 for Gemini 3+), so runs are not deterministic. Thought parts are dropped from the text; thinking tokens are counted as output tokens. 429 and 5xx responses are retried with exponential backoff |
 | `openai_compatible` | `OpenAICompatibleLLM` | For local servers such as Ollama or vLLM. Temperature 0 |
 | `mock` | `ScriptedLLM` | Tests and the offline smoke run |
 

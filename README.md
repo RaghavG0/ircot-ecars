@@ -50,7 +50,7 @@ results comes from the stopping rule.
 ## Repository layout
 
 ```
-configs/      YAML configs (default, IRCoT, ECARS, Anthropic API, Ollama, offline smoke test)
+configs/      YAML configs (default, IRCoT, ECARS, Anthropic API, Gemini API, Ollama, offline smoke test)
 data/         raw and processed data (git-ignored) + data/README.md
 docs/         paper analysis, architecture, design, experiments, limitations, interview prep, log
 notebooks/    analysis.ipynb (6 plots; draws nothing until results exist)
@@ -128,6 +128,7 @@ Force a device with `--set llm.device=cpu|cuda|mps`.
 |---|---|---|---|
 | Flan-T5 (local) | `configs/default.yaml` (Flan-T5-large) | GPU recommended; `--set llm.model=google/flan-t5-xl` needs about 12 GB of GPU memory | The paper's open model family. On CPU, Flan-T5-base took about 2 minutes per IRCoT question on 4 cores. Too small to serve as the ECARS judge. |
 | Claude (API) | `configs/anthropic.yaml` | none | `export ANTHROPIC_API_KEY=...` or `ant auth login`. Uses prompt caching for the few-shot prefix and server-side refusal fallbacks. |
+| Gemini (API) | `configs/gemini.yaml` | none | `export GEMINI_API_KEY=...`. No extra package needed. Default model `gemini-4-hydrogen`; switch with `--set llm.model=gemini-3.8-flash` if it reports high demand. Overload and rate-limit errors are retried with backoff. |
 | Ollama or vLLM (local server) | `configs/ollama.yaml` | GPU or a fast CPU | Any OpenAI-compatible endpoint; change `--set llm.base_url=...` if the server is not at `http://localhost:11434/v1`. |
 
 Keys are read from environment variables only. Copy `.env.example` to `.env`

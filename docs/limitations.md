@@ -56,8 +56,12 @@ produced with this code.
   stops on `no_progress` after `patience` (2) retrieval calls. Use an
   instruction-tuned model of about 7B parameters or more, or an API model, for
   the decomposer and judge.
-* **The API clients have not been called live.** They are tested against fake
-  SDK clients only, because no API key was available while building.
+* **The Anthropic and OpenAI-compatible clients have not been called live.**
+  They are tested against fake SDK clients only. The Gemini client was called
+  live (see `implementation_log.md` §4b).
+* **Gemini runs are not deterministic** (Google recommends the default
+  temperature of 1.0 for Gemini 3+ models, and they always think a little),
+  and the free tier's daily request cap is far below what the protocol needs.
 * **Extra cost.** Decomposition and judge calls are extra LLM calls. ECARS can
   use fewer *retrieval* calls and still cost more tokens than IRCoT.
 * **Thresholds are not tuned.** The defaults (support 0.75, coverage 1.0,

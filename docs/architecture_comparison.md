@@ -22,7 +22,7 @@ Four things are easy to blur together. This document keeps them apart:
 | Support signal | — | — | — | `SupportJudge`: LLM judge (JSON verdict, stored) or extractive-QA answerability model |
 | Final answer | Separate reader (direct or CoT) over collected paragraphs | `llmqa` participant + `answer_extractor` | `AnswerGenerator` (direct or CoT) | Same reader |
 | Few-shot prompts | 15 demos with gold + M distractors | `prompts/<dataset>/*.txt`, 3 qid sets | Vendored prompt files, same qid sets | Same prompts for reasoning/reader; one extra prompt each for decomposition and support judging |
-| LLM | code-davinci-002, Flan-T5 | OpenAI Completions, local Flan-T5 server | `LLMClient` protocol: Hugging Face local, Anthropic, OpenAI-compatible, scripted mock | Same client |
+| LLM | code-davinci-002, Flan-T5 | OpenAI Completions, local Flan-T5 server | `LLMClient` protocol: Hugging Face local, Anthropic, Gemini, OpenAI-compatible, scripted mock | Same client |
 
 ## 2. Control flow
 

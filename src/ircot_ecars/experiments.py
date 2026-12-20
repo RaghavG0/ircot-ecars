@@ -37,7 +37,7 @@ from ircot_ecars.ecars.support_judge import ExtractiveQAJudge, LLMSupportJudge, 
 from ircot_ecars.evaluation.evaluator import evaluate_records, write_outputs
 from ircot_ecars.pipeline.baseline_rag import BaselineRAGPipeline
 from ircot_ecars.pipeline.ircot import IRCoTPipeline
-from ircot_ecars.reasoning.llm_client import LLMClient, build_llm
+from ircot_ecars.reasoning.llm_client import LLMClient, LLMQuotaError, build_llm
 from ircot_ecars.reasoning.prompts import PromptBuilder
 from ircot_ecars.reasoning.reasoning_step import AnswerGenerator, ReasoningStepGenerator
 from ircot_ecars.retrieval.base import Retriever
@@ -85,7 +85,7 @@ def build_components(config: Config, llm: LLMClient | None = None, retriever: Re
     llm = llm or build_llm(config.llm)
     prompts = PromptBuilder(config.data.dataset, config.prompts.model_family, config.prompts.distractor_count,
                             config.prompts.prompt_set, config.prompts.reader, config.prompts.max_para_words,
-                            chat=config.llm.provider in ("anthropic", "openai_compatible"))
+                            chat=config.llm.provider in ("anthropic", "gemini", "openai_compatible"))
     return Components(config, corpus, retriever, llm, prompts)
 
 
@@ -155,7 +155,12 @@ def run_system(config: Config, system: str, split: str = "tune", limit: int | No
     logger.info("%s: %d questions (%d already done)", run_name(config, system, split), len(examples), len(done))
     start = time.perf_counter()
     for i, example in enumerate(todo, 1):
-        state = pipeline.run(example)
+        try:
+            state = pipeline.run(example)
+        except LLMQuotaError:
+            logger.error("Stopped: LLM quota used up after %d of %d questions. Finished questions are saved in "
+                         "%s; rerun the same command later to resume.", i - 1, len(todo), pred_path)
+            raise
         append_jsonl(pred_path, state.to_record())
         if i % 10 == 0 or i == len(todo):
             logger.info("  %d/%d done (%.1fs)", i, len(todo), time.perf_counter() - start)
